@@ -33,6 +33,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
 print('http done')
 PY
 echo "### twitter auth progression"
+i=0
 B=https://exchange.synthetix.io
 for q in "address=0x0000000000000000000000000000000000000000" "address=0x0000000000000000000000000000000000000000&nonce=1" "address=0x0000000000000000000000000000000000000000&nonce=1&redirect_uri=https%3A%2F%2Fexample.org%2Fcb" "address=0x0000000000000000000000000000000000000000&nonce=1&signature_r=0x01&signature_s=0x01&signature_v=27&expires_after=9999999999&redirect_uri=https%3A%2F%2Fexample.org%2Fcb"; do
   i=$((i+1)); echo "-- q$i: $q"; curl -sS -m 20 -D "$OUT/api/tw$i.hdr" -o "$OUT/api/tw$i.body" -w 'code=%{http_code} redir=%{redirect_url}\n' "$B/api/twitter/auth?$q"; head -c 400 "$OUT/api/tw$i.body"; echo
