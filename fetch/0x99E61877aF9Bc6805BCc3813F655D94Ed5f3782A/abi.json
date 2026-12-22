@@ -1,0 +1,544 @@
+[
+ {
+  "type": "constructor",
+  "inputs": [
+   {
+    "name": "_depositContract",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "name": "depositContract",
+  "type": "function",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract ISynthetixDepositContract"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getActiveWithdrawalId",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_user",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getAllWithdrawalRequests",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_offset",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "_limit",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "requests",
+    "type": "tuple[]",
+    "components": [
+     {
+      "name": "user",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "status",
+      "type": "uint8",
+      "internalType": "enum ISynthetixDepositContract.Status"
+     },
+     {
+      "name": "watcherCount",
+      "type": "uint8",
+      "internalType": "uint8"
+     },
+     {
+      "name": "requestTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "processedTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "reasonCode",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "tokens",
+      "type": "address[]",
+      "internalType": "address[]"
+     },
+     {
+      "name": "amounts",
+      "type": "uint256[]",
+      "internalType": "uint256[]"
+     }
+    ],
+    "internalType": "struct ISynthetixDepositContract.WithdrawalRequest[]"
+   },
+   {
+    "name": "ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   },
+   {
+    "name": "total",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getCollateralConfig",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "tuple",
+    "components": [
+     {
+      "name": "enabled",
+      "type": "bool",
+      "internalType": "bool"
+     },
+     {
+      "name": "globalMaximum",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "userMinimum",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "userMaximum",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "withdrawalMinimum",
+      "type": "uint256",
+      "internalType": "uint256"
+     }
+    ],
+    "internalType": "struct ISynthetixDepositContract.CollateralConfig"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getCowAllowance",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getGuardianApprovalLimit",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_guardian",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getSLPVaultAllowance",
+  "type": "function",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getTotalDeposited",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getUserBalance",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_user",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "int256",
+    "internalType": "int256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getUserBalances",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_user",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "_tokens",
+    "type": "address[]",
+    "internalType": "address[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "balances",
+    "type": "int256[]",
+    "internalType": "int256[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getWithdrawalRequest",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_id",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "tuple",
+    "components": [
+     {
+      "name": "user",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "status",
+      "type": "uint8",
+      "internalType": "enum ISynthetixDepositContract.Status"
+     },
+     {
+      "name": "watcherCount",
+      "type": "uint8",
+      "internalType": "uint8"
+     },
+     {
+      "name": "requestTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "processedTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "reasonCode",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "tokens",
+      "type": "address[]",
+      "internalType": "address[]"
+     },
+     {
+      "name": "amounts",
+      "type": "uint256[]",
+      "internalType": "uint256[]"
+     }
+    ],
+    "internalType": "struct ISynthetixDepositContract.WithdrawalRequest"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getWithdrawalRequestCounter",
+  "type": "function",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getWithdrawalRequests",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "requests",
+    "type": "tuple[]",
+    "components": [
+     {
+      "name": "user",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "status",
+      "type": "uint8",
+      "internalType": "enum ISynthetixDepositContract.Status"
+     },
+     {
+      "name": "watcherCount",
+      "type": "uint8",
+      "internalType": "uint8"
+     },
+     {
+      "name": "requestTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "processedTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "reasonCode",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "tokens",
+      "type": "address[]",
+      "internalType": "address[]"
+     },
+     {
+      "name": "amounts",
+      "type": "uint256[]",
+      "internalType": "uint256[]"
+     }
+    ],
+    "internalType": "struct ISynthetixDepositContract.WithdrawalRequest[]"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "getWithdrawalRequestsByUser",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_user",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "_offset",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "_limit",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "requests",
+    "type": "tuple[]",
+    "components": [
+     {
+      "name": "user",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "status",
+      "type": "uint8",
+      "internalType": "enum ISynthetixDepositContract.Status"
+     },
+     {
+      "name": "watcherCount",
+      "type": "uint8",
+      "internalType": "uint8"
+     },
+     {
+      "name": "requestTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "processedTime",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "reasonCode",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "tokens",
+      "type": "address[]",
+      "internalType": "address[]"
+     },
+     {
+      "name": "amounts",
+      "type": "uint256[]",
+      "internalType": "uint256[]"
+     }
+    ],
+    "internalType": "struct ISynthetixDepositContract.WithdrawalRequest[]"
+   },
+   {
+    "name": "ids",
+    "type": "uint256[]",
+    "internalType": "uint256[]"
+   },
+   {
+    "name": "total",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "isCollateralSupported",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "name": "priceFeedsUSD",
+  "type": "function",
+  "inputs": [
+   {
+    "name": "_token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ }
+]

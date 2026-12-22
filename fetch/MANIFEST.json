@@ -1,0 +1,57 @@
+[
+ {
+  "address": "0xD62595c3c23B690BAEE0935e107A209Cb1Dbd37B",
+  "name": "SynthetixDepositContract_proxy",
+  "contractName": "ERC1967Proxy",
+  "match": "match",
+  "creationMatch": null,
+  "runtimeMatch": "match",
+  "compiler": "0.8.28+commit.7893614a",
+  "verifiedAt": "2026-10-31T08:55:45Z",
+  "sources": 8
+ },
+ {
+  "address": "0x45F91031b33Da2585932c8f1cdFF0faa6cD329ae",
+  "name": "PermissionsRegistry_proxy",
+  "contractName": "ERC1967Proxy",
+  "match": "match",
+  "creationMatch": null,
+  "runtimeMatch": "match",
+  "compiler": "0.8.28+commit.7893614a",
+  "verifiedAt": "2026-10-31T08:56:10Z",
+  "sources": 8
+ },
+ {
+  "address": "0x99E61877aF9Bc6805BCc3813F655D94Ed5f3782A",
+  "name": "SynthetixDepositContractLens",
+  "contractName": "",
+  "match": "match",
+  "creationMatch": "match",
+  "runtimeMatch": "match",
+  "compiler": "0.8.30+commit.73712a01",
+  "verifiedAt": "2026-09-11T03:10:21Z",
+  "sources": 4
+ },
+ {
+  "address": "0xff6611190b48Cc920EF3c5DCbD356bF2C20D731F",
+  "name": "SynthetixDepositContract_impl",
+  "contractName": "SynthetixDepositContract",
+  "match": "match",
+  "creationMatch": "match",
+  "runtimeMatch": "match",
+  "compiler": "0.8.30+commit.73712a01",
+  "verifiedAt": "2026-01-01T16:18:27Z",
+  "sources": 38
+ },
+ {
+  "address": "0xf06e7b50a214d8437221baadd04e0878f232db5e",
+  "name": "PermissionsRegistry_impl",
+  "contractName": "PermissionsRegistry",
+  "match": "match",
+  "creationMatch": "match",
+  "runtimeMatch": "match",
+  "compiler": "0.8.30+commit.73712a01",
+  "verifiedAt": "2026-06-21T18:52:55Z",
+  "sources": 14
+ }
+]

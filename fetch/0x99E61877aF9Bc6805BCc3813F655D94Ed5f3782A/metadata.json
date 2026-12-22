@@ -1,0 +1,800 @@
+{
+ "compiler": {
+  "version": "0.8.30+commit.73712a01"
+ },
+ "language": "Solidity",
+ "output": {
+  "abi": [
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_depositContract",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+   },
+   {
+    "inputs": [],
+    "name": "depositContract",
+    "outputs": [
+     {
+      "internalType": "contract ISynthetixDepositContract",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     }
+    ],
+    "name": "getActiveWithdrawalId",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_offset",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_limit",
+      "type": "uint256"
+     }
+    ],
+    "name": "getAllWithdrawalRequests",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+       },
+       {
+        "internalType": "enum ISynthetixDepositContract.Status",
+        "name": "status",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint8",
+        "name": "watcherCount",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint32",
+        "name": "requestTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "processedTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint16",
+        "name": "reasonCode",
+        "type": "uint16"
+       },
+       {
+        "internalType": "address[]",
+        "name": "tokens",
+        "type": "address[]"
+       },
+       {
+        "internalType": "uint256[]",
+        "name": "amounts",
+        "type": "uint256[]"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.WithdrawalRequest[]",
+      "name": "requests",
+      "type": "tuple[]"
+     },
+     {
+      "internalType": "uint256[]",
+      "name": "ids",
+      "type": "uint256[]"
+     },
+     {
+      "internalType": "uint256",
+      "name": "total",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getCollateralConfig",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "bool",
+        "name": "enabled",
+        "type": "bool"
+       },
+       {
+        "internalType": "uint256",
+        "name": "globalMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMinimum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "withdrawalMinimum",
+        "type": "uint256"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.CollateralConfig",
+      "name": "",
+      "type": "tuple"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getCowAllowance",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_guardian",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getGuardianApprovalLimit",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "getSLPVaultAllowance",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getTotalDeposited",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getUserBalance",
+    "outputs": [
+     {
+      "internalType": "int256",
+      "name": "",
+      "type": "int256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     },
+     {
+      "internalType": "address[]",
+      "name": "_tokens",
+      "type": "address[]"
+     }
+    ],
+    "name": "getUserBalances",
+    "outputs": [
+     {
+      "internalType": "int256[]",
+      "name": "balances",
+      "type": "int256[]"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_id",
+      "type": "uint256"
+     }
+    ],
+    "name": "getWithdrawalRequest",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+       },
+       {
+        "internalType": "enum ISynthetixDepositContract.Status",
+        "name": "status",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint8",
+        "name": "watcherCount",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint32",
+        "name": "requestTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "processedTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint16",
+        "name": "reasonCode",
+        "type": "uint16"
+       },
+       {
+        "internalType": "address[]",
+        "name": "tokens",
+        "type": "address[]"
+       },
+       {
+        "internalType": "uint256[]",
+        "name": "amounts",
+        "type": "uint256[]"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.WithdrawalRequest",
+      "name": "",
+      "type": "tuple"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "getWithdrawalRequestCounter",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "_ids",
+      "type": "uint256[]"
+     }
+    ],
+    "name": "getWithdrawalRequests",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+       },
+       {
+        "internalType": "enum ISynthetixDepositContract.Status",
+        "name": "status",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint8",
+        "name": "watcherCount",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint32",
+        "name": "requestTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "processedTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint16",
+        "name": "reasonCode",
+        "type": "uint16"
+       },
+       {
+        "internalType": "address[]",
+        "name": "tokens",
+        "type": "address[]"
+       },
+       {
+        "internalType": "uint256[]",
+        "name": "amounts",
+        "type": "uint256[]"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.WithdrawalRequest[]",
+      "name": "requests",
+      "type": "tuple[]"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_offset",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_limit",
+      "type": "uint256"
+     }
+    ],
+    "name": "getWithdrawalRequestsByUser",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+       },
+       {
+        "internalType": "enum ISynthetixDepositContract.Status",
+        "name": "status",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint8",
+        "name": "watcherCount",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint32",
+        "name": "requestTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "processedTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint16",
+        "name": "reasonCode",
+        "type": "uint16"
+       },
+       {
+        "internalType": "address[]",
+        "name": "tokens",
+        "type": "address[]"
+       },
+       {
+        "internalType": "uint256[]",
+        "name": "amounts",
+        "type": "uint256[]"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.WithdrawalRequest[]",
+      "name": "requests",
+      "type": "tuple[]"
+     },
+     {
+      "internalType": "uint256[]",
+      "name": "ids",
+      "type": "uint256[]"
+     },
+     {
+      "internalType": "uint256",
+      "name": "total",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "isCollateralSupported",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "priceFeedsUSD",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   }
+  ],
+  "devdoc": {
+   "author": "0xMithrandir",
+   "details": "This lens contract reduces the main contract's size by extracting view functions",
+   "kind": "dev",
+   "methods": {
+    "getActiveWithdrawalId(address)": {
+     "params": {
+      "_user": "User address"
+     },
+     "returns": {
+      "_0": "Active withdrawal request ID (0 if none)"
+     }
+    },
+    "getAllWithdrawalRequests(uint256,uint256)": {
+     "params": {
+      "_limit": "Maximum number of requests to return",
+      "_offset": "Starting index (0-based)"
+     },
+     "returns": {
+      "ids": "Array of request IDs",
+      "requests": "Array of withdrawal requests",
+      "total": "Total number of requests"
+     }
+    },
+    "getCollateralConfig(address)": {
+     "params": {
+      "_token": "Token address"
+     },
+     "returns": {
+      "_0": "CollateralConfig struct"
+     }
+    },
+    "getCowAllowance(address)": {
+     "params": {
+      "_token": "Token address"
+     },
+     "returns": {
+      "_0": "Current approval amount"
+     }
+    },
+    "getGuardianApprovalLimit(address,address)": {
+     "params": {
+      "_guardian": "Guardian address",
+      "_token": "Token address"
+     },
+     "returns": {
+      "_0": "Approval limit"
+     }
+    },
+    "getSLPVaultAllowance()": {
+     "returns": {
+      "_0": "Current approval amount"
+     }
+    },
+    "getTotalDeposited(address)": {
+     "params": {
+      "_token": "Token address"
+     },
+     "returns": {
+      "_0": "Total deposited amount"
+     }
+    },
+    "getUserBalance(address,address)": {
+     "params": {
+      "_token": "Token address",
+      "_user": "User address"
+     },
+     "returns": {
+      "_0": "User's balance (can be negative if withdrawn more than deposited)"
+     }
+    },
+    "getUserBalances(address,address[])": {
+     "params": {
+      "_tokens": "Array of token addresses",
+      "_user": "User address"
+     },
+     "returns": {
+      "balances": "Array of balances corresponding to tokens"
+     }
+    },
+    "getWithdrawalRequest(uint256)": {
+     "params": {
+      "_id": "Withdrawal request ID"
+     },
+     "returns": {
+      "_0": "WithdrawalRequest struct"
+     }
+    },
+    "getWithdrawalRequestCounter()": {
+     "returns": {
+      "_0": "Total withdrawal request counter"
+     }
+    },
+    "getWithdrawalRequests(uint256[])": {
+     "params": {
+      "_ids": "Array of withdrawal request IDs"
+     },
+     "returns": {
+      "requests": "Array of withdrawal requests corresponding to the IDs"
+     }
+    },
+    "getWithdrawalRequestsByUser(address,uint256,uint256)": {
+     "params": {
+      "_limit": "Maximum number of requests to return",
+      "_offset": "Starting index (0-based) into the user's request array",
+      "_user": "User address"
+     },
+     "returns": {
+      "ids": "Array of request IDs",
+      "requests": "Array of user's withdrawal requests",
+      "total": "Total number of requests for this user"
+     }
+    },
+    "isCollateralSupported(address)": {
+     "params": {
+      "_token": "Token address to check"
+     },
+     "returns": {
+      "_0": "Whether the token is supported"
+     }
+    },
+    "priceFeedsUSD(address)": {
+     "params": {
+      "_token": "Token address"
+     },
+     "returns": {
+      "_0": "Price feed address"
+     }
+    }
+   },
+   "title": "Synthetix Deposit Contract Lens",
+   "version": 1
+  },
+  "userdoc": {
+   "kind": "user",
+   "methods": {
+    "depositContract()": {
+     "notice": "Address of the main SynthetixDepositContract"
+    },
+    "getActiveWithdrawalId(address)": {
+     "notice": "Get active withdrawal ID for a user"
+    },
+    "getAllWithdrawalRequests(uint256,uint256)": {
+     "notice": "Get all withdrawal requests with pagination"
+    },
+    "getCollateralConfig(address)": {
+     "notice": "Get collateral configuration for a token"
+    },
+    "getCowAllowance(address)": {
+     "notice": "Check CoW VaultRelayer allowance for a token"
+    },
+    "getGuardianApprovalLimit(address,address)": {
+     "notice": "Get guardian approval limit for a specific token"
+    },
+    "getSLPVaultAllowance()": {
+     "notice": "Check SLP Vault allowance for USDT"
+    },
+    "getTotalDeposited(address)": {
+     "notice": "Get total deposited amount for a token"
+    },
+    "getUserBalance(address,address)": {
+     "notice": "Get user balance for a specific token"
+    },
+    "getUserBalances(address,address[])": {
+     "notice": "Get user balances for multiple tokens"
+    },
+    "getWithdrawalRequest(uint256)": {
+     "notice": "Get a specific withdrawal request"
+    },
+    "getWithdrawalRequestCounter()": {
+     "notice": "Get total number of withdrawal requests"
+    },
+    "getWithdrawalRequests(uint256[])": {
+     "notice": "Get multiple withdrawal requests by their IDs"
+    },
+    "getWithdrawalRequestsByUser(address,uint256,uint256)": {
+     "notice": "Get withdrawal requests for a specific user with pagination"
+    },
+    "isCollateralSupported(address)": {
+     "notice": "Check if a collateral token is supported"
+    },
+    "priceFeedsUSD(address)": {
+     "notice": "Get price feed address for a token"
+    }
+   },
+   "notice": "Read-only helper contract for querying SynthetixDepositContract state",
+   "version": 1
+  }
+ },
+ "settings": {
+  "compilationTarget": {
+   "src/SynthetixDepositContractLens.sol": "SynthetixDepositContractLens"
+  },
+  "evmVersion": "prague",
+  "libraries": {},
+  "metadata": {
+   "bytecodeHash": "none"
+  },
+  "optimizer": {
+   "enabled": true,
+   "runs": 200
+  },
+  "remappings": [
+   ":@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+   ":@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+   ":erc4626-tests/=lib/openzeppelin-contracts-upgradeable/lib/erc4626-tests/",
+   ":forge-std/=lib/forge-std/src/",
+   ":halmos-cheatcodes/=lib/openzeppelin-contracts-upgradeable/lib/halmos-cheatcodes/src/",
+   ":openzeppelin-contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/",
+   ":openzeppelin-contracts/=lib/openzeppelin-contracts/",
+   ":openzeppelin-foundry-upgrades/=lib/openzeppelin-foundry-upgrades/src/"
+  ],
+  "viaIR": true
+ },
+ "sources": {
+  "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": {
+   "keccak256": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://5282825a626cfe924e504274b864a652b0023591fa66f06a067b25b51ba9b303",
+    "dweb:/ipfs/QmeCfPykghhMc81VJTrHTC7sF6CRvaA1FXVq2pJhwYp1dV"
+   ]
+  },
+  "src/SynthetixDepositContractLens.sol": {
+   "keccak256": "0x0b37a6257af566d9cc93e39cd0a36b5a0a17f4f631b919ce01f6735371df0508",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://12ce5f4fa53fefac42462b88724140512c90ec877d4d57abfee43fc28d2ff914",
+    "dweb:/ipfs/Qmaz9vhXoi9pfmKQZTYqnEWsGJcATdrQbazrvRZHRknqpT"
+   ]
+  },
+  "src/interfaces/IPermit2.sol": {
+   "keccak256": "0xbf2ccb6d01bcae9f60b1f189cb16b101f9126f3a8d035ff4a50d4b4213fee006",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://7bc59ede36e19c3bd9b03852aa71234ba92b0e38e5d373091ea9643e2543e8c7",
+    "dweb:/ipfs/QmXSDoAnKVUs5GpD7gbwtd5RDx6r5R6WmgP5Cq1VcixLvc"
+   ]
+  },
+  "src/interfaces/ISynthetixDepositContract.sol": {
+   "keccak256": "0x986e8298739439496dfea37ee6d4ae40accc4d28ae8b7b03a0ae45010ca581c7",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://21cd412aa30e1a97b2365ff913aa37d5aeef962088afea922f3b56d187efd950",
+    "dweb:/ipfs/QmeRexnCf1jgevU28rRUYtgoiUxXeqSM5iahUkMxx1Vspr"
+   ]
+  }
+ },
+ "version": 1
+}

@@ -1,0 +1,3623 @@
+{
+ "compiler": {
+  "version": "0.8.30+commit.73712a01"
+ },
+ "language": "Solidity",
+ "output": {
+  "abi": [
+   {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+   },
+   {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "neededRole",
+      "type": "bytes32"
+     }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ActiveWithdrawalExists",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "target",
+      "type": "address"
+     }
+    ],
+    "name": "AddressEmptyCode",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "id",
+      "type": "uint256"
+     }
+    ],
+    "name": "AlreadyFinalized",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "minimum",
+      "type": "uint256"
+     }
+    ],
+    "name": "AmountBelowMinimum",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ContractPaused",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "DepositsGloballyPaused",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ECDSAInvalidSignature",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "length",
+      "type": "uint256"
+     }
+    ],
+    "name": "ECDSAInvalidSignatureLength",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "s",
+      "type": "bytes32"
+     }
+    ],
+    "name": "ECDSAInvalidSignatureS",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "implementation",
+      "type": "address"
+     }
+    ],
+    "name": "ERC1967InvalidImplementation",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ERC1967NonPayable",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "EthDepositsNotSupported",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "newTotal",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "maximum",
+      "type": "uint256"
+     }
+    ],
+    "name": "ExceedsGlobalMaximum",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "newBalance",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "maximum",
+      "type": "uint256"
+     }
+    ],
+    "name": "ExceedsUserMaximum",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "FailedCall",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "limit",
+      "type": "uint256"
+     }
+    ],
+    "name": "GuardianApprovalLimitExceeded",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InputArrayLengthMismatch",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "requested",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "available",
+      "type": "uint256"
+     }
+    ],
+    "name": "InsufficientContractBalance",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidEnvelope",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidInitialization",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidInput",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidOracleAnswer",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidPermit",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "receiver",
+      "type": "address"
+     }
+    ],
+    "name": "InvalidReceiver",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "id",
+      "type": "uint256"
+     },
+     {
+      "internalType": "enum ISynthetixDepositContract.Status",
+      "name": "currentStatus",
+      "type": "uint8"
+     }
+    ],
+    "name": "InvalidStateForAction",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidTradeParams",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidTradeSignature",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "NotInitializing",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "id",
+      "type": "uint256"
+     },
+     {
+      "internalType": "address",
+      "name": "caller",
+      "type": "address"
+     }
+    ],
+    "name": "NotYourRequest",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "feed",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "updatedAt",
+      "type": "uint256"
+     }
+    ],
+    "name": "OraclePriceStale",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "PriceFeedNotSet",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ReentrancyGuardReentrantCall",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "id",
+      "type": "uint256"
+     }
+    ],
+    "name": "RequestDoesNotExist",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "SafeERC20FailedOperation",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "TokenDepositsPaused",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "TokenNotSupported",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "TokenWithdrawalsPaused",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "UUPSUnauthorizedCallContext",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "slot",
+      "type": "bytes32"
+     }
+    ],
+    "name": "UUPSUnsupportedProxiableUUID",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "UnauthorizedRole",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "UnauthorizedSigner",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "WithdrawalsGloballyPaused",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ZeroAddress",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ZeroAmount",
+    "type": "error"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "depositor",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "beneficiary",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "subAccountId",
+      "type": "uint256"
+     }
+    ],
+    "name": "AssetDeposited",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "trader",
+      "type": "address"
+     }
+    ],
+    "name": "AuthorizedTraderRoleGranted",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "trader",
+      "type": "address"
+     }
+    ],
+    "name": "AuthorizedTraderRoleRevoked",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "CollateralAdded",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "globalMaximum",
+      "type": "uint256"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "userMinimum",
+      "type": "uint256"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "userMaximum",
+      "type": "uint256"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "withdrawalMinimum",
+      "type": "uint256"
+     }
+    ],
+    "name": "CollateralConfigUpdated",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "CollateralRemoved",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "CowApprovalRevoked",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+     }
+    ],
+    "name": "CowVaultRelayerApproved",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [],
+    "name": "GlobalDepositsPaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [],
+    "name": "GlobalDepositsUnpaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [],
+    "name": "GlobalWithdrawalsPaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [],
+    "name": "GlobalWithdrawalsUnpaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "guardian",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "limit",
+      "type": "uint256"
+     }
+    ],
+    "name": "GuardianApprovalLimitSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "uint64",
+      "name": "version",
+      "type": "uint64"
+     }
+    ],
+    "name": "Initialized",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "newTimeout",
+      "type": "uint256"
+     }
+    ],
+    "name": "OracleStaleTimeoutSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "aggregator",
+      "type": "address"
+     }
+    ],
+    "name": "PriceFeedSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "previousAdminRole",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "newAdminRole",
+      "type": "bytes32"
+     }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "amount",
+      "type": "uint256"
+     }
+    ],
+    "name": "SLPVaultApproved",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "vault",
+      "type": "address"
+     }
+    ],
+    "name": "SLPVaultSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "newBps",
+      "type": "uint256"
+     }
+    ],
+    "name": "SlippageToleranceSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "TokenSpecificDepositsPaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "TokenSpecificDepositsUnpaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "TokenSpecificWithdrawalsPaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "TokenSpecificWithdrawalsUnpaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "implementation",
+      "type": "address"
+     }
+    ],
+    "name": "Upgraded",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "newQuorum",
+      "type": "uint256"
+     }
+    ],
+    "name": "WatcherQuorumSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "newTimeout",
+      "type": "uint256"
+     }
+    ],
+    "name": "WithdrawalExpiryTimeoutSet",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "uint256",
+      "name": "withdrawalId",
+      "type": "uint256"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "user",
+      "type": "address"
+     },
+     {
+      "indexed": false,
+      "internalType": "address[]",
+      "name": "tokens",
+      "type": "address[]"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256[]",
+      "name": "amounts",
+      "type": "uint256[]"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "timestamp",
+      "type": "uint256"
+     }
+    ],
+    "name": "WithdrawalRequested",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "uint256",
+      "name": "withdrawalId",
+      "type": "uint256"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "user",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "enum ISynthetixDepositContract.Status",
+      "name": "newStatus",
+      "type": "uint8"
+     },
+     {
+      "indexed": false,
+      "internalType": "uint256",
+      "name": "reasonCode",
+      "type": "uint256"
+     }
+    ],
+    "name": "WithdrawalStatusChanged",
+    "type": "event"
+   },
+   {
+    "inputs": [],
+    "name": "AUTHORIZED_TRADER_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "GUARDIAN_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "MANAGER_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "OWNER_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "PERMIT2",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "RELAYER_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "TELLER_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "UPGRADE_INTERFACE_VERSION",
+    "outputs": [
+     {
+      "internalType": "string",
+      "name": "",
+      "type": "string"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "USDT",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "WATCHER_ROLE",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     },
+     {
+      "components": [
+       {
+        "internalType": "bool",
+        "name": "enabled",
+        "type": "bool"
+       },
+       {
+        "internalType": "uint256",
+        "name": "globalMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMinimum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "withdrawalMinimum",
+        "type": "uint256"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.CollateralConfig",
+      "name": "_config",
+      "type": "tuple"
+     }
+    ],
+    "name": "addCollateral",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_amount",
+      "type": "uint256"
+     }
+    ],
+    "name": "approveCowVaultRelayer",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_amount",
+      "type": "uint256"
+     }
+    ],
+    "name": "approveSLPVault",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "_requestIds",
+      "type": "uint256[]"
+     }
+    ],
+    "name": "cancelStaleWithdrawals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_id",
+      "type": "uint256"
+     }
+    ],
+    "name": "cancelWithdrawal",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "_requestIds",
+      "type": "uint256[]"
+     }
+    ],
+    "name": "castWatcherVotes",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+       },
+       {
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+       },
+       {
+        "internalType": "address",
+        "name": "beneficiary",
+        "type": "address"
+       },
+       {
+        "internalType": "uint256",
+        "name": "subAccountId",
+        "type": "uint256"
+       },
+       {
+        "components": [
+         {
+          "components": [
+           {
+            "components": [
+             {
+              "internalType": "address",
+              "name": "token",
+              "type": "address"
+             },
+             {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+             }
+            ],
+            "internalType": "struct ISignatureTransfer.TokenPermissions",
+            "name": "permitted",
+            "type": "tuple"
+           },
+           {
+            "internalType": "uint256",
+            "name": "nonce",
+            "type": "uint256"
+           },
+           {
+            "internalType": "uint256",
+            "name": "deadline",
+            "type": "uint256"
+           }
+          ],
+          "internalType": "struct ISignatureTransfer.PermitTransferFrom",
+          "name": "permit",
+          "type": "tuple"
+         },
+         {
+          "internalType": "bytes",
+          "name": "signature",
+          "type": "bytes"
+         }
+        ],
+        "internalType": "struct ISynthetixDepositContract.PermitDetails",
+        "name": "permitDetails",
+        "type": "tuple"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.DepositEntry[]",
+      "name": "_deposits",
+      "type": "tuple[]"
+     }
+    ],
+    "name": "deposit",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "depositsGloballyPaused",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "_requestIds",
+      "type": "uint256[]"
+     }
+    ],
+    "name": "disburseWithdrawals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "_ids",
+      "type": "uint256[]"
+     },
+     {
+      "internalType": "uint256[]",
+      "name": "_reasonCodes",
+      "type": "uint256[]"
+     }
+    ],
+    "name": "disputeWithdrawals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "emergencyRevokeApprovals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     }
+    ],
+    "name": "getActiveWithdrawalId",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getCollateralConfig",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "bool",
+        "name": "enabled",
+        "type": "bool"
+       },
+       {
+        "internalType": "uint256",
+        "name": "globalMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMinimum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "withdrawalMinimum",
+        "type": "uint256"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.CollateralConfig",
+      "name": "",
+      "type": "tuple"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getCowAllowance",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_guardian",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getGuardianApprovalLimit",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint256",
+      "name": "index",
+      "type": "uint256"
+     }
+    ],
+    "name": "getRoleMember",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     }
+    ],
+    "name": "getRoleMemberCount",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     }
+    ],
+    "name": "getRoleMembers",
+    "outputs": [
+     {
+      "internalType": "address[]",
+      "name": "",
+      "type": "address[]"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "getSLPVaultAllowance",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getTotalDeposited",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "getUserBalance",
+    "outputs": [
+     {
+      "internalType": "int256",
+      "name": "",
+      "type": "int256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_user",
+      "type": "address"
+     }
+    ],
+    "name": "getUserWithdrawalRequestIds",
+    "outputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "",
+      "type": "uint256[]"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_id",
+      "type": "uint256"
+     }
+    ],
+    "name": "getWithdrawalRequest",
+    "outputs": [
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+       },
+       {
+        "internalType": "enum ISynthetixDepositContract.Status",
+        "name": "status",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint8",
+        "name": "watcherCount",
+        "type": "uint8"
+       },
+       {
+        "internalType": "uint32",
+        "name": "requestTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "processedTime",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint16",
+        "name": "reasonCode",
+        "type": "uint16"
+       },
+       {
+        "internalType": "address[]",
+        "name": "tokens",
+        "type": "address[]"
+       },
+       {
+        "internalType": "uint256[]",
+        "name": "amounts",
+        "type": "uint256[]"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.WithdrawalRequest",
+      "name": "",
+      "type": "tuple"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "getWithdrawalRequestCounter",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_trader",
+      "type": "address"
+     }
+    ],
+    "name": "grantAuthorizedTraderRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "hasRole",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_timelockAddress",
+      "type": "address"
+     }
+    ],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "isCollateralSupported",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "orderDigest",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes",
+      "name": "signature",
+      "type": "bytes"
+     }
+    ],
+    "name": "isValidSignature",
+    "outputs": [
+     {
+      "internalType": "bytes4",
+      "name": "",
+      "type": "bytes4"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "maxOracleStaleTimeout",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_requestId",
+      "type": "uint256"
+     },
+     {
+      "internalType": "enum ISynthetixDepositContract.Status",
+      "name": "_newStatus",
+      "type": "uint8"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_reasonCode",
+      "type": "uint256"
+     }
+    ],
+    "name": "overrideRequestStatus",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "pauseAllDeposits",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "pauseAllWithdrawals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "pauseDepositsFor",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "pauseWithdrawalsFor",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "priceFeedsUSD",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "proxiableUUID",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256[]",
+      "name": "_ids",
+      "type": "uint256[]"
+     },
+     {
+      "internalType": "uint256[]",
+      "name": "_reasonCodes",
+      "type": "uint256[]"
+     }
+    ],
+    "name": "rejectWithdrawals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     }
+    ],
+    "name": "removeCollateral",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "callerConfirmation",
+      "type": "address"
+     }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "components": [
+       {
+        "internalType": "address[]",
+        "name": "tokens",
+        "type": "address[]"
+       },
+       {
+        "internalType": "uint256[]",
+        "name": "amounts",
+        "type": "uint256[]"
+       },
+       {
+        "internalType": "address",
+        "name": "beneficiary",
+        "type": "address"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.WithdrawalEntry[]",
+      "name": "_withdrawals",
+      "type": "tuple[]"
+     }
+    ],
+    "name": "requestWithdrawal",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_requestId",
+      "type": "uint256"
+     },
+     {
+      "internalType": "bool",
+      "name": "_approve",
+      "type": "bool"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_reasonCode",
+      "type": "uint256"
+     }
+    ],
+    "name": "resolveDisputedWithdrawal",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_trader",
+      "type": "address"
+     }
+    ],
+    "name": "revokeAuthorizedTraderRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "role",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_guardian",
+      "type": "address"
+     },
+     {
+      "components": [
+       {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+       },
+       {
+        "internalType": "uint256",
+        "name": "limit",
+        "type": "uint256"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.GuardianApprovalLimit[]",
+      "name": "_limits",
+      "type": "tuple[]"
+     }
+    ],
+    "name": "setGuardianApprovalLimits",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_timeout",
+      "type": "uint256"
+     }
+    ],
+    "name": "setOracleStaleTimeout",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "_timeout",
+      "type": "uint256"
+     }
+    ],
+    "name": "setOracleStaleTimeoutForToken",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_aggregator",
+      "type": "address"
+     }
+    ],
+    "name": "setPriceFeed",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_vault",
+      "type": "address"
+     }
+    ],
+    "name": "setSLPVault",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_bps",
+      "type": "uint256"
+     }
+    ],
+    "name": "setSlippageToleranceBps",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_quorum",
+      "type": "uint256"
+     }
+    ],
+    "name": "setWatcherQuorum",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "uint256",
+      "name": "_timeout",
+      "type": "uint256"
+     }
+    ],
+    "name": "setWithdrawalExpiryTimeout",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "slippageToleranceBps",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "slpVault",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes4",
+      "name": "interfaceId",
+      "type": "bytes4"
+     }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "name": "tokenDepositsPaused",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "name": "tokenWithdrawalsPaused",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "unpauseDeposits",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "unpauseDepositsFor",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "unpauseWithdrawals",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     }
+    ],
+    "name": "unpauseWithdrawalsFor",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_token",
+      "type": "address"
+     },
+     {
+      "components": [
+       {
+        "internalType": "bool",
+        "name": "enabled",
+        "type": "bool"
+       },
+       {
+        "internalType": "uint256",
+        "name": "globalMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMinimum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "userMaximum",
+        "type": "uint256"
+       },
+       {
+        "internalType": "uint256",
+        "name": "withdrawalMinimum",
+        "type": "uint256"
+       }
+      ],
+      "internalType": "struct ISynthetixDepositContract.CollateralConfig",
+      "name": "_config",
+      "type": "tuple"
+     }
+    ],
+    "name": "updateCollateralConfig",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "newImplementation",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes",
+      "name": "data",
+      "type": "bytes"
+     }
+    ],
+    "name": "upgradeToAndCall",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "watcherQuorum",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "withdrawalExpiryTimeout",
+    "outputs": [
+     {
+      "internalType": "uint256",
+      "name": "",
+      "type": "uint256"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "withdrawalsGloballyPaused",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "stateMutability": "payable",
+    "type": "receive"
+   }
+  ],
+  "devdoc": {
+   "author": "0xMithrandir",
+   "details": "UUPS Upgradeable. All administrative actions MUST be controlled by a Timelock.",
+   "errors": {
+    "AccessControlBadConfirmation()": [
+     {
+      "details": "The caller of a function is not the expected one. NOTE: Don't confuse with {AccessControlUnauthorizedAccount}."
+     }
+    ],
+    "AccessControlUnauthorizedAccount(address,bytes32)": [
+     {
+      "details": "The `account` is missing a role."
+     }
+    ],
+    "AddressEmptyCode(address)": [
+     {
+      "details": "There's no code at `target` (it is not a contract)."
+     }
+    ],
+    "ECDSAInvalidSignature()": [
+     {
+      "details": "The signature derives the `address(0)`."
+     }
+    ],
+    "ECDSAInvalidSignatureLength(uint256)": [
+     {
+      "details": "The signature has an invalid length."
+     }
+    ],
+    "ECDSAInvalidSignatureS(bytes32)": [
+     {
+      "details": "The signature has an S value that is in the upper half order."
+     }
+    ],
+    "ERC1967InvalidImplementation(address)": [
+     {
+      "details": "The `implementation` of the proxy is invalid."
+     }
+    ],
+    "ERC1967NonPayable()": [
+     {
+      "details": "An upgrade function sees `msg.value > 0` that may be lost."
+     }
+    ],
+    "FailedCall()": [
+     {
+      "details": "A call to an address target failed. The target may have reverted."
+     }
+    ],
+    "InvalidInitialization()": [
+     {
+      "details": "The contract is already initialized."
+     }
+    ],
+    "NotInitializing()": [
+     {
+      "details": "The contract is not initializing."
+     }
+    ],
+    "ReentrancyGuardReentrantCall()": [
+     {
+      "details": "Unauthorized reentrant call."
+     }
+    ],
+    "SafeERC20FailedOperation(address)": [
+     {
+      "details": "An operation with an ERC-20 token failed."
+     }
+    ],
+    "UUPSUnauthorizedCallContext()": [
+     {
+      "details": "The call is from an unauthorized context."
+     }
+    ],
+    "UUPSUnsupportedProxiableUUID(bytes32)": [
+     {
+      "details": "The storage `slot` is unsupported as a UUID."
+     }
+    ]
+   },
+   "events": {
+    "AssetDeposited(address,address,address,uint256,uint256)": {
+     "params": {
+      "amount": "The amount of tokens deposited",
+      "beneficiary": "The address credited with the deposit",
+      "depositor": "The address of the depositor",
+      "subAccountId": "The sub-account ID for tracking",
+      "token": "The address of the deposited token"
+     }
+    },
+    "AuthorizedTraderRoleGranted(address)": {
+     "params": {
+      "trader": "The address that was granted the authorized trader role"
+     }
+    },
+    "AuthorizedTraderRoleRevoked(address)": {
+     "params": {
+      "trader": "The address that had the authorized trader role revoked"
+     }
+    },
+    "CollateralAdded(address)": {
+     "params": {
+      "token": "The address of the added token"
+     }
+    },
+    "CollateralConfigUpdated(address,uint256,uint256,uint256,uint256)": {
+     "params": {
+      "globalMaximum": "The new global maximum deposit limit",
+      "token": "The address of the collateral token",
+      "userMaximum": "The new user maximum deposit limit",
+      "userMinimum": "The new user minimum deposit limit",
+      "withdrawalMinimum": "The new user minimum withdrawal limit"
+     }
+    },
+    "CollateralRemoved(address)": {
+     "params": {
+      "token": "The address of the removed token"
+     }
+    },
+    "CowApprovalRevoked(address)": {
+     "params": {
+      "token": "The token address for which approval was revoked"
+     }
+    },
+    "CowVaultRelayerApproved(address,uint256)": {
+     "params": {
+      "amount": "The amount approved for the CoW Vault Relayer",
+      "token": "The token address that was approved for spending"
+     }
+    },
+    "GuardianApprovalLimitSet(address,address,uint256)": {
+     "params": {
+      "guardian": "The guardian address",
+      "limit": "The new approval limit",
+      "token": "The token address"
+     }
+    },
+    "Initialized(uint64)": {
+     "details": "Triggered when the contract has been initialized or reinitialized."
+    },
+    "OracleStaleTimeoutSet(address,uint256)": {
+     "params": {
+      "newTimeout": "The new maximum allowed age (in seconds) for oracle data",
+      "token": "The token address the timeout applies to (zero address for the global default)"
+     }
+    },
+    "PriceFeedSet(address,address)": {
+     "params": {
+      "aggregator": "The price feed aggregator address",
+      "token": "The token address"
+     }
+    },
+    "RoleAdminChanged(bytes32,bytes32,bytes32)": {
+     "details": "Emitted when `newAdminRole` is set as ``role``'s admin role, replacing `previousAdminRole` `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite {RoleAdminChanged} not being emitted to signal this."
+    },
+    "RoleGranted(bytes32,address,address)": {
+     "details": "Emitted when `account` is granted `role`. `sender` is the account that originated the contract call. This account bears the admin role (for the granted role). Expected in cases where the role was granted using the internal {AccessControl-_grantRole}."
+    },
+    "RoleRevoked(bytes32,address,address)": {
+     "details": "Emitted when `account` is revoked `role`. `sender` is the account that originated the contract call:   - if using `revokeRole`, it is the admin role bearer   - if using `renounceRole`, it is the role bearer (i.e. `account`)"
+    },
+    "SLPVaultApproved(uint256)": {
+     "params": {
+      "amount": "The amount of USDT approved for the SLP Vault"
+     }
+    },
+    "SLPVaultSet(address)": {
+     "params": {
+      "vault": "The address of the SLP Vault contract"
+     }
+    },
+    "SlippageToleranceSet(uint256)": {
+     "params": {
+      "newBps": "The new slippage tolerance in basis points"
+     }
+    },
+    "TokenSpecificDepositsPaused(address)": {
+     "params": {
+      "token": "The address of the paused token"
+     }
+    },
+    "TokenSpecificDepositsUnpaused(address)": {
+     "params": {
+      "token": "The address of the unpaused token"
+     }
+    },
+    "TokenSpecificWithdrawalsPaused(address)": {
+     "params": {
+      "token": "The address of the paused token"
+     }
+    },
+    "TokenSpecificWithdrawalsUnpaused(address)": {
+     "params": {
+      "token": "The address of the unpaused token"
+     }
+    },
+    "Upgraded(address)": {
+     "details": "Emitted when the implementation is upgraded."
+    },
+    "WatcherQuorumSet(uint256)": {
+     "params": {
+      "newQuorum": "The new quorum requirement"
+     }
+    },
+    "WithdrawalExpiryTimeoutSet(uint256)": {
+     "params": {
+      "newTimeout": "The new expiry timeout period in seconds"
+     }
+    },
+    "WithdrawalRequested(uint256,address,address[],uint256[],uint256)": {
+     "params": {
+      "amounts": "Array of token amounts in the withdrawal",
+      "timestamp": "The timestamp when the request was made",
+      "tokens": "Array of token addresses in the withdrawal",
+      "user": "The address of the user requesting withdrawal",
+      "withdrawalId": "The unique ID of the withdrawal request"
+     }
+    },
+    "WithdrawalStatusChanged(uint256,address,uint8,uint256)": {
+     "params": {
+      "newStatus": "The new status of the withdrawal request",
+      "reasonCode": "The reason for the status change",
+      "user": "The address of the user associated with the withdrawal",
+      "withdrawalId": "The unique ID of the withdrawal request"
+     }
+    }
+   },
+   "kind": "dev",
+   "methods": {
+    "addCollateral(address,(bool,uint256,uint256,uint256,uint256))": {
+     "params": {
+      "_config": "The initial collateral configuration",
+      "_token": "The token address to add"
+     }
+    },
+    "approveCowVaultRelayer(address,uint256)": {
+     "details": "Only callable by OWNER_ROLE (timelock)",
+     "params": {
+      "_amount": "Amount to approve",
+      "_token": "Token to approve"
+     }
+    },
+    "approveSLPVault(uint256)": {
+     "details": "Only callable by OWNER_ROLE (timelock)",
+     "params": {
+      "_amount": "Amount of USDT to approve"
+     }
+    },
+    "cancelStaleWithdrawals(uint256[])": {
+     "params": {
+      "_requestIds": "Array of withdrawal request IDs to check and cancel if expired"
+     }
+    },
+    "cancelWithdrawal(uint256)": {
+     "details": "Can only be called before the request is validated by watchers",
+     "params": {
+      "_id": "The withdrawal request ID to cancel"
+     }
+    },
+    "castWatcherVotes(uint256[])": {
+     "details": "Each request moves to Validated status once quorum is reached",
+     "params": {
+      "_requestIds": "Array of withdrawal request IDs to validate"
+     }
+    },
+    "constructor": {
+     "custom:oz-upgrades-unsafe-allow": "constructor"
+    },
+    "deposit((address,uint256,address,uint256,(((address,uint256),uint256,uint256),bytes))[])": {
+     "details": "Supports both standard ERC20 transfers and gasless deposits via Permit2",
+     "params": {
+      "_deposits": "Array of deposit entries specifying tokens, amounts, and sub-accounts"
+     }
+    },
+    "disburseWithdrawals(uint256[])": {
+     "details": "Transfers all requested tokens to the respective users",
+     "params": {
+      "_requestIds": "Array of withdrawal request IDs to disburse"
+     }
+    },
+    "disputeWithdrawals(uint256[],uint256[])": {
+     "params": {
+      "_ids": "Array of withdrawal request IDs to dispute",
+      "_reasonCodes": "Array of reason codes for each dispute"
+     }
+    },
+    "emergencyRevokeApprovals(address)": {
+     "details": "Only callable by GUARDIAN_ROLE for emergency response",
+     "params": {
+      "_token": "Token to revoke approvals for"
+     }
+    },
+    "getActiveWithdrawalId(address)": {
+     "params": {
+      "_user": "The user's address"
+     },
+     "returns": {
+      "_0": "The ID of the user's active withdrawal request (0 if none)"
+     }
+    },
+    "getCollateralConfig(address)": {
+     "params": {
+      "_token": "The token address"
+     },
+     "returns": {
+      "_0": "The collateral configuration"
+     }
+    },
+    "getCowAllowance(address)": {
+     "params": {
+      "_token": "Token to check"
+     },
+     "returns": {
+      "_0": "Current approval amount"
+     }
+    },
+    "getGuardianApprovalLimit(address,address)": {
+     "params": {
+      "_guardian": "The guardian address",
+      "_token": "The token address"
+     },
+     "returns": {
+      "_0": "The approval limit"
+     }
+    },
+    "getRoleAdmin(bytes32)": {
+     "details": "Returns the admin role that controls `role`. See {grantRole} and {revokeRole}. To change a role's admin, use {_setRoleAdmin}."
+    },
+    "getRoleMember(bytes32,uint256)": {
+     "details": "Returns one of the accounts that have `role`. `index` must be a value between 0 and {getRoleMemberCount}, non-inclusive. Role bearers are not sorted in any particular way, and their ordering may change at any point. WARNING: When using {getRoleMember} and {getRoleMemberCount}, make sure you perform all queries on the same block. See the following https://forum.openzeppelin.com/t/iterating-over-elements-on-enumerableset-in-openzeppelin-contracts/2296[forum post] for more information."
+    },
+    "getRoleMemberCount(bytes32)": {
+     "details": "Returns the number of accounts that have `role`. Can be used together with {getRoleMember} to enumerate all bearers of a role."
+    },
+    "getRoleMembers(bytes32)": {
+     "details": "Return all accounts that have `role` WARNING: This operation will copy the entire storage to memory, which can be quite expensive. This is designed to mostly be used by view accessors that are queried without any gas fees. Developers should keep in mind that this function has an unbounded cost, and using it as part of a state-changing function may render the function uncallable if the set grows to a point where copying to memory consumes too much gas to fit in a block."
+    },
+    "getSLPVaultAllowance()": {
+     "returns": {
+      "_0": "Current approval amount"
+     }
+    },
+    "getTotalDeposited(address)": {
+     "params": {
+      "_token": "The token address"
+     },
+     "returns": {
+      "_0": "The total amount deposited"
+     }
+    },
+    "getUserBalance(address,address)": {
+     "params": {
+      "_token": "The token address",
+      "_user": "The user address"
+     },
+     "returns": {
+      "_0": "The user's deposited amount (can be negative if losses exceed deposits)"
+     }
+    },
+    "getUserWithdrawalRequestIds(address)": {
+     "params": {
+      "_user": "The user address"
+     },
+     "returns": {
+      "_0": "Array of withdrawal request IDs created by the user"
+     }
+    },
+    "getWithdrawalRequest(uint256)": {
+     "params": {
+      "_id": "The withdrawal request ID"
+     },
+     "returns": {
+      "_0": "The withdrawal request data"
+     }
+    },
+    "getWithdrawalRequestCounter()": {
+     "returns": {
+      "_0": "The total number of withdrawal requests created"
+     }
+    },
+    "grantAuthorizedTraderRole(address)": {
+     "params": {
+      "_trader": "Address to grant the authorized trader role"
+     }
+    },
+    "grantRole(bytes32,address)": {
+     "details": "OWNER_ROLE and MANAGER_ROLE are restricted to OWNER_ROLE only      Other roles can be granted by MANAGER_ROLE",
+     "params": {
+      "account": "The account to grant the role to",
+      "role": "The role to grant"
+     }
+    },
+    "hasRole(bytes32,address)": {
+     "details": "Returns `true` if `account` has been granted `role`."
+    },
+    "initialize(address)": {
+     "details": "Sets up all role admins and default configurations",
+     "params": {
+      "_timelockAddress": "The address of the TimelockController that will govern this contract"
+     }
+    },
+    "isCollateralSupported(address)": {
+     "params": {
+      "_token": "The token address to check"
+     },
+     "returns": {
+      "_0": "True if the token is supported, false otherwise"
+     }
+    },
+    "isValidSignature(bytes32,bytes)": {
+     "details": "Accepts only ABI-encoded envelope signatures. Raw ECDSA signatures are not supported.",
+     "params": {
+      "orderDigest": "The hash of the CoW swap order",
+      "signature": "ABI-encoded envelope carrying order params and the EOA signature"
+     },
+     "returns": {
+      "_0": "The ERC-1271 magic value if signature is valid"
+     }
+    },
+    "overrideRequestStatus(uint256,uint8,uint256)": {
+     "details": "Emergency function requiring timelock execution",
+     "params": {
+      "_newStatus": "The new status to set",
+      "_reasonCode": "The reason for the status override",
+      "_requestId": "The withdrawal request ID to modify"
+     }
+    },
+    "pauseAllDeposits()": {
+     "details": "Emergency function to halt all deposit processing"
+    },
+    "pauseAllWithdrawals()": {
+     "details": "Emergency function to halt all withdrawal processing"
+    },
+    "pauseDepositsFor(address)": {
+     "params": {
+      "token": "The token address to pause deposits for"
+     }
+    },
+    "pauseWithdrawalsFor(address)": {
+     "params": {
+      "token": "The token address to pause withdrawals for"
+     }
+    },
+    "priceFeedsUSD(address)": {
+     "params": {
+      "_token": "The token address"
+     },
+     "returns": {
+      "_0": "The configured aggregator address"
+     }
+    },
+    "proxiableUUID()": {
+     "details": "Implementation of the ERC-1822 {proxiableUUID} function. This returns the storage slot used by the implementation. It is used to validate the implementation's compatibility when performing an upgrade. IMPORTANT: A proxy pointing at a proxiable contract should not be considered proxiable itself, because this risks bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this function revert if invoked through a proxy. This is guaranteed by the `notDelegated` modifier."
+    },
+    "rejectWithdrawals(uint256[],uint256[])": {
+     "params": {
+      "_ids": "Array of withdrawal request IDs to reject",
+      "_reasonCodes": "Array of reason codes for each rejection"
+     }
+    },
+    "removeCollateral(address)": {
+     "params": {
+      "_token": "The token address to remove"
+     }
+    },
+    "renounceRole(bytes32,address)": {
+     "details": "Revokes `role` from the calling account. Roles are often managed via {grantRole} and {revokeRole}: this function's purpose is to provide a mechanism for accounts to lose their privileges if they are compromised (such as when a trusted device is misplaced). If the calling account had been revoked `role`, emits a {RoleRevoked} event. Requirements: - the caller must be `callerConfirmation`. May emit a {RoleRevoked} event."
+    },
+    "requestWithdrawal((address[],uint256[],address)[])": {
+     "details": "Users can only have one active withdrawal request at a time",
+     "params": {
+      "_withdrawals": "Array of withdrawal entries specifying tokens, amounts, and sub-accounts"
+     }
+    },
+    "resolveDisputedWithdrawal(uint256,bool,uint256)": {
+     "params": {
+      "_approve": "True to validate the withdrawal, false to deny it",
+      "_reasonCode": "The reason for the denial (if applicable)",
+      "_requestId": "The withdrawal request ID to resolve"
+     }
+    },
+    "revokeAuthorizedTraderRole(address)": {
+     "params": {
+      "_trader": "Address to revoke the authorized trader role from"
+     }
+    },
+    "revokeRole(bytes32,address)": {
+     "details": "OWNER_ROLE changes require OWNER_ROLE (timelock)  Other roles can be revoked by MANAGER_ROLE (no timelock)",
+     "params": {
+      "account": "The account to revoke the role from",
+      "role": "The role to revoke"
+     }
+    },
+    "setGuardianApprovalLimits(address,(address,uint256)[])": {
+     "params": {
+      "_guardian": "The guardian address",
+      "_limits": "Array of token addresses and their approval limits"
+     }
+    },
+    "setOracleStaleTimeout(uint256)": {
+     "params": {
+      "_timeout": "Seconds after which oracle price is considered stale. 0 disables the check."
+     }
+    },
+    "setOracleStaleTimeoutForToken(address,uint256)": {
+     "params": {
+      "_timeout": "Seconds after which oracle price is considered stale for the token. 0 disables the check.",
+      "_token": "Token address the timeout applies to"
+     }
+    },
+    "setPriceFeed(address,address)": {
+     "params": {
+      "_aggregator": "The Chainlink aggregator address returning token/USD (8 decimals typical)",
+      "_token": "The token address"
+     }
+    },
+    "setSLPVault(address)": {
+     "details": "Only callable by OWNER_ROLE",
+     "params": {
+      "_vault": "Address of the SLP Vault contract"
+     }
+    },
+    "setSlippageToleranceBps(uint256)": {
+     "params": {
+      "_bps": "Basis points (1% = 100 bps). Must be <= 10_000 (100%)."
+     }
+    },
+    "setWatcherQuorum(uint256)": {
+     "params": {
+      "_quorum": "The new quorum requirement"
+     }
+    },
+    "setWithdrawalExpiryTimeout(uint256)": {
+     "details": "Requests expire if not processed within this time",
+     "params": {
+      "_timeout": "The new expiry timeout in seconds"
+     }
+    },
+    "supportsInterface(bytes4)": {
+     "details": "Returns true if this contract implements the interface defined by `interfaceId`. See the corresponding https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section] to learn more about how these ids are created. This function call must use less than 30 000 gas."
+    },
+    "unpauseDeposits()": {
+     "details": "Requires timelock execution for security"
+    },
+    "unpauseDepositsFor(address)": {
+     "params": {
+      "token": "The token address to unpause deposits for"
+     }
+    },
+    "unpauseWithdrawals()": {
+     "details": "Requires timelock execution for security"
+    },
+    "unpauseWithdrawalsFor(address)": {
+     "params": {
+      "token": "The token address to unpause withdrawals for"
+     }
+    },
+    "updateCollateralConfig(address,(bool,uint256,uint256,uint256,uint256))": {
+     "params": {
+      "_config": "The new collateral configuration",
+      "_token": "The token address to update"
+     }
+    },
+    "upgradeToAndCall(address,bytes)": {
+     "custom:oz-upgrades-unsafe-allow-reachable": "delegatecall",
+     "details": "Upgrade the implementation of the proxy to `newImplementation`, and subsequently execute the function call encoded in `data`. Calls {_authorizeUpgrade}. Emits an {Upgraded} event."
+    }
+   },
+   "stateVariables": {
+    "COW_DOMAIN_SEPARATOR": {
+     "details": "This is the deterministic domain separator for GPv2Settlement on Ethereum mainnet.      Extracted from the `domainSeparator` view function at      https://etherscan.io/address/0x9008d19f58aabd9ed0d60971565aa8510560ab41#readContract#F2"
+    },
+    "COW_VAULT_RELAYER": {
+     "details": "The address from which CoW Protocol will attempt to retrieve tokens for order      settlement. This address is consistent across all chains where CoW Protocol is deployed.      This was extracted from the `vaultRelayer` view function at      https://etherscan.io/address/0x9008d19f58aabd9ed0d60971565aa8510560ab41#readContract#F7"
+    }
+   },
+   "title": "Synthetix Deposit Contract",
+   "version": 1
+  },
+  "userdoc": {
+   "events": {
+    "AssetDeposited(address,address,address,uint256,uint256)": {
+     "notice": "Emitted when a user deposits assets into the contract"
+    },
+    "AuthorizedTraderRoleGranted(address)": {
+     "notice": "Emitted when an authorized trader role is granted for CoW Protocol trading"
+    },
+    "AuthorizedTraderRoleRevoked(address)": {
+     "notice": "Emitted when an authorized trader role is revoked for CoW Protocol trading"
+    },
+    "CollateralAdded(address)": {
+     "notice": "Emitted when a new collateral token is added to the whitelist"
+    },
+    "CollateralConfigUpdated(address,uint256,uint256,uint256,uint256)": {
+     "notice": "Emitted when a collateral configuration is updated"
+    },
+    "CollateralRemoved(address)": {
+     "notice": "Emitted when a collateral token is removed from the whitelist"
+    },
+    "CowApprovalRevoked(address)": {
+     "notice": "Emitted when CoW Vault Relayer approval is revoked for a token"
+    },
+    "CowVaultRelayerApproved(address,uint256)": {
+     "notice": "Emitted when the CoW Vault Relayer is approved to spend tokens"
+    },
+    "GlobalDepositsPaused()": {
+     "notice": "Emitted when all deposits are paused globally"
+    },
+    "GlobalDepositsUnpaused()": {
+     "notice": "Emitted when global deposit pause is lifted"
+    },
+    "GlobalWithdrawalsPaused()": {
+     "notice": "Emitted when all withdrawals are paused globally"
+    },
+    "GlobalWithdrawalsUnpaused()": {
+     "notice": "Emitted when global withdrawal pause is lifted"
+    },
+    "GuardianApprovalLimitSet(address,address,uint256)": {
+     "notice": "Emitted when guardian approval limits are updated"
+    },
+    "OracleStaleTimeoutSet(address,uint256)": {
+     "notice": "Emitted when the oracle staleness timeout is set"
+    },
+    "PriceFeedSet(address,address)": {
+     "notice": "Emitted when the price feed is set"
+    },
+    "SLPVaultApproved(uint256)": {
+     "notice": "Emitted when the SLP Vault is approved to spend USDT"
+    },
+    "SLPVaultSet(address)": {
+     "notice": "Emitted when the SLP Vault address is set"
+    },
+    "SlippageToleranceSet(uint256)": {
+     "notice": "Emitted when the slippage tolerance is set"
+    },
+    "TokenSpecificDepositsPaused(address)": {
+     "notice": "Emitted when deposits are paused for a specific token"
+    },
+    "TokenSpecificDepositsUnpaused(address)": {
+     "notice": "Emitted when token-specific deposit pause is lifted"
+    },
+    "TokenSpecificWithdrawalsPaused(address)": {
+     "notice": "Emitted when withdrawals are paused for a specific token"
+    },
+    "TokenSpecificWithdrawalsUnpaused(address)": {
+     "notice": "Emitted when token-specific withdrawal pause is lifted"
+    },
+    "WatcherQuorumSet(uint256)": {
+     "notice": "Emitted when the watcher quorum threshold is updated"
+    },
+    "WithdrawalExpiryTimeoutSet(uint256)": {
+     "notice": "Emitted when the withdrawal expiry timeout is updated"
+    },
+    "WithdrawalRequested(uint256,address,address[],uint256[],uint256)": {
+     "notice": "Emitted when a user requests a withdrawal"
+    },
+    "WithdrawalStatusChanged(uint256,address,uint8,uint256)": {
+     "notice": "Emitted when a withdrawal request status changes"
+    }
+   },
+   "kind": "user",
+   "methods": {
+    "AUTHORIZED_TRADER_ROLE()": {
+     "notice": "Role for authorized traders who can sign CoW swap orders"
+    },
+    "GUARDIAN_ROLE()": {
+     "notice": "Role for guardians who can pause operations and resolve disputes"
+    },
+    "MANAGER_ROLE()": {
+     "notice": "Role for operational management without timelock"
+    },
+    "OWNER_ROLE()": {
+     "notice": "Role for the timelock controller with highest privileges"
+    },
+    "PERMIT2()": {
+     "notice": "Address of the Permit2 contract for gasless approvals"
+    },
+    "RELAYER_ROLE()": {
+     "notice": "Role for relayers who approve/reject withdrawal requests"
+    },
+    "TELLER_ROLE()": {
+     "notice": "Role for tellers who execute disbursements"
+    },
+    "USDT()": {
+     "notice": "USDT token address on Ethereum mainnet (target settlement asset)"
+    },
+    "WATCHER_ROLE()": {
+     "notice": "Role for watchers who validate approved withdrawals"
+    },
+    "addCollateral(address,(bool,uint256,uint256,uint256,uint256))": {
+     "notice": "Adds a new token to the supported collateral list (OWNER_ROLE only)"
+    },
+    "approveCowVaultRelayer(address,uint256)": {
+     "notice": "Approve CoW VaultRelayer to spend collateral tokens"
+    },
+    "approveSLPVault(uint256)": {
+     "notice": "Approve SLP Vault to spend USDT for reward distribution"
+    },
+    "cancelStaleWithdrawals(uint256[])": {
+     "notice": "Cancels expired withdrawal requests (TELLER_ROLE only)"
+    },
+    "cancelWithdrawal(uint256)": {
+     "notice": "Allows users to cancel their own withdrawal request"
+    },
+    "castWatcherVotes(uint256[])": {
+     "notice": "Casts watcher votes to validate withdrawals (WATCHER_ROLE only)"
+    },
+    "constructor": {
+     "notice": "Constructor that disables initializers"
+    },
+    "deposit((address,uint256,address,uint256,(((address,uint256),uint256,uint256),bytes))[])": {
+     "notice": "Deposits multiple tokens into the contract in a single transaction"
+    },
+    "depositsGloballyPaused()": {
+     "notice": "Whether all deposits are paused globally"
+    },
+    "disburseWithdrawals(uint256[])": {
+     "notice": "Disburses funds for validated withdrawals (TELLER_ROLE only)"
+    },
+    "disputeWithdrawals(uint256[],uint256[])": {
+     "notice": "Batch disputes multiple withdrawal requests (RELAYER_ROLE or WATCHER_ROLE)"
+    },
+    "emergencyRevokeApprovals(address)": {
+     "notice": "Emergency function to revoke all approvals for a token"
+    },
+    "getActiveWithdrawalId(address)": {
+     "notice": "Gets the active withdrawal request ID for a user"
+    },
+    "getCollateralConfig(address)": {
+     "notice": "Gets the collateral configuration for a token"
+    },
+    "getCowAllowance(address)": {
+     "notice": "Check current VaultRelayer allowance for a token"
+    },
+    "getGuardianApprovalLimit(address,address)": {
+     "notice": "Gets the guardian approval limit for a token"
+    },
+    "getSLPVaultAllowance()": {
+     "notice": "Check current SLP Vault allowance for USDT"
+    },
+    "getTotalDeposited(address)": {
+     "notice": "Gets the total deposited amount for a specific token"
+    },
+    "getUserBalance(address,address)": {
+     "notice": "Gets the user's deposited amount for a specific token"
+    },
+    "getUserWithdrawalRequestIds(address)": {
+     "notice": "Gets all withdrawal request IDs for a specific user"
+    },
+    "getWithdrawalRequest(uint256)": {
+     "notice": "Retrieves the details of a specific withdrawal request"
+    },
+    "getWithdrawalRequestCounter()": {
+     "notice": "Gets the current withdrawal request counter"
+    },
+    "grantAuthorizedTraderRole(address)": {
+     "notice": "Grant the authorized trader role for CoW swap orders"
+    },
+    "grantRole(bytes32,address)": {
+     "notice": "Grants a role to an account"
+    },
+    "initialize(address)": {
+     "notice": "Initializes the contract, setting up the Timelock as the sole administrator"
+    },
+    "isCollateralSupported(address)": {
+     "notice": "Checks if a token is supported as collateral"
+    },
+    "isValidSignature(bytes32,bytes)": {
+     "notice": "ERC-1271 signature validation for CoW Protocol orders"
+    },
+    "maxOracleStaleTimeout()": {
+     "notice": "Maximum allowed age for oracle data in seconds. Acts as default when no per-token timeout is set."
+    },
+    "overrideRequestStatus(uint256,uint8,uint256)": {
+     "notice": "Force changes a withdrawal request status (OWNER_ROLE only)"
+    },
+    "pauseAllDeposits()": {
+     "notice": "Pauses all deposits globally (GUARDIAN_ROLE only)"
+    },
+    "pauseAllWithdrawals()": {
+     "notice": "Pauses all withdrawals globally (GUARDIAN_ROLE only)"
+    },
+    "pauseDepositsFor(address)": {
+     "notice": "Pauses deposits for a specific token (GUARDIAN_ROLE only)"
+    },
+    "pauseWithdrawalsFor(address)": {
+     "notice": "Pauses withdrawals for a specific token (GUARDIAN_ROLE only)"
+    },
+    "priceFeedsUSD(address)": {
+     "notice": "Gets the Chainlink price feed configured for a token"
+    },
+    "rejectWithdrawals(uint256[],uint256[])": {
+     "notice": "Batch rejects multiple withdrawal requests (RELAYER_ROLE only)"
+    },
+    "removeCollateral(address)": {
+     "notice": "Removes a token from the supported collateral list (OWNER_ROLE only)"
+    },
+    "requestWithdrawal((address[],uint256[],address)[])": {
+     "notice": "Initiates a withdrawal request for multiple tokens"
+    },
+    "resolveDisputedWithdrawal(uint256,bool,uint256)": {
+     "notice": "Resolves a disputed withdrawal (GUARDIAN_ROLE only)"
+    },
+    "revokeAuthorizedTraderRole(address)": {
+     "notice": "Revoke the authorized trader role for CoW swap orders"
+    },
+    "revokeRole(bytes32,address)": {
+     "notice": "Revokes a role from an account"
+    },
+    "setGuardianApprovalLimits(address,(address,uint256)[])": {
+     "notice": "Sets guardian approval limits for disputed withdrawals (OWNER_ROLE only)"
+    },
+    "setOracleStaleTimeout(uint256)": {
+     "notice": "Sets the maximum staleness for Chainlink oracle data"
+    },
+    "setOracleStaleTimeoutForToken(address,uint256)": {
+     "notice": "Configures a token-specific oracle staleness timeout"
+    },
+    "setPriceFeed(address,address)": {
+     "notice": "Sets the Chainlink USD price feed for a token (including USDT)"
+    },
+    "setSLPVault(address)": {
+     "notice": "Set the SLP Vault address authorized to pull USDT rewards"
+    },
+    "setSlippageToleranceBps(uint256)": {
+     "notice": "Sets the slippage tolerance (in basis points) for CoW validation"
+    },
+    "setWatcherQuorum(uint256)": {
+     "notice": "Sets the number of watcher votes required for validation (OWNER_ROLE only)"
+    },
+    "setWithdrawalExpiryTimeout(uint256)": {
+     "notice": "Sets the expiry timeout for withdrawal requests (OWNER_ROLE only)"
+    },
+    "slippageToleranceBps()": {
+     "notice": "Allowed slippage (in basis points) on the CoW order relative to oracle price Example: 500 = 5% tolerance. If zero, price checks are effectively disabled."
+    },
+    "slpVault()": {
+     "notice": "Address of the SLP Vault contract authorized to pull USDT rewards"
+    },
+    "tokenDepositsPaused(address)": {
+     "notice": "Per-token deposit pause status"
+    },
+    "tokenWithdrawalsPaused(address)": {
+     "notice": "Per-token withdrawal pause status"
+    },
+    "unpauseDeposits()": {
+     "notice": "Unpauses global deposits (OWNER_ROLE only)"
+    },
+    "unpauseDepositsFor(address)": {
+     "notice": "Unpauses deposits for a specific token (OWNER_ROLE only)"
+    },
+    "unpauseWithdrawals()": {
+     "notice": "Unpauses global withdrawals (OWNER_ROLE only)"
+    },
+    "unpauseWithdrawalsFor(address)": {
+     "notice": "Unpauses withdrawals for a specific token (OWNER_ROLE only)"
+    },
+    "updateCollateralConfig(address,(bool,uint256,uint256,uint256,uint256))": {
+     "notice": "Updates the configuration for an existing collateral (OWNER_ROLE only)"
+    },
+    "watcherQuorum()": {
+     "notice": "Number of watcher votes required to validate a withdrawal"
+    },
+    "withdrawalExpiryTimeout()": {
+     "notice": "Time in seconds after which a withdrawal request expires"
+    },
+    "withdrawalsGloballyPaused()": {
+     "notice": "Whether all withdrawals are paused globally"
+    }
+   },
+   "notice": "This contract is the secure custody layer for the Synthetix perps exchange. It handles all user deposits and manages a multi-stage, role-based withdrawal process.",
+   "version": 1
+  }
+ },
+ "settings": {
+  "compilationTarget": {
+   "src/SynthetixDepositContract.sol": "SynthetixDepositContract"
+  },
+  "evmVersion": "prague",
+  "libraries": {},
+  "metadata": {
+   "bytecodeHash": "none"
+  },
+  "optimizer": {
+   "enabled": true,
+   "runs": 200
+  },
+  "remappings": [
+   ":@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+   ":@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+   ":erc4626-tests/=lib/openzeppelin-contracts-upgradeable/lib/erc4626-tests/",
+   ":forge-std/=lib/forge-std/src/",
+   ":halmos-cheatcodes/=lib/openzeppelin-contracts-upgradeable/lib/halmos-cheatcodes/src/",
+   ":openzeppelin-contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/",
+   ":openzeppelin-contracts/=lib/openzeppelin-contracts/",
+   ":openzeppelin-foundry-upgrades/=lib/openzeppelin-foundry-upgrades/src/"
+  ],
+  "viaIR": true
+ },
+ "sources": {
+  "lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol": {
+   "keccak256": "0x85a70e2b1b65e9ba456add364d22b97eb9944083df1c39c0b4bd6a4b5aa386a4",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://d32a33be6ca4d8e89b9e82e3f9cec7a6c4e040534152313ff55da85b8f193059",
+    "dweb:/ipfs/QmeR55L8t2A8xZ1nvT5y4yVWfFbbmpaGAtGBMz3GGNpuyP"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlEnumerableUpgradeable.sol": {
+   "keccak256": "0x52d72be5f7529846ba76aacf0c49de92bde89a5203b6fbc3919e7384c0df0905",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://0d5e789d39c6623db24d427ca8380978f44cc736070e2ac3ee19f88095c43b17",
+    "dweb:/ipfs/QmSzyMMTnZrUWY2e4B2U3VE2fjz8AFawhk7jex8SPW1eT2"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol": {
+   "keccak256": "0xdb4d24ee2c087c391d587cd17adfe5b3f9d93b3110b1388c2ab6c7c0ad1dcd05",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://ab7b6d5b9e2b88176312967fe0f0e78f3d9a1422fa5e4b64e2440c35869b5d08",
+    "dweb:/ipfs/QmXKYWWyzcLg1B2k7Sb1qkEXgLCYfXecR9wYW5obRzWP1Q"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol": {
+   "keccak256": "0x574a7451e42724f7de29e2855c392a8a5020acd695169466a18459467d719d63",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://5bc189f63b639ee173dd7b6fecc39baf7113bf161776aea22b34c57fdd1872ec",
+    "dweb:/ipfs/QmZAf2VtjDLRULqjJkde6LNsxAg12tUqpPqgUQQZbAjgtZ"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol": {
+   "keccak256": "0xdbef5f0c787055227243a7318ef74c8a5a1108ca3a07f2b3a00ef67769e1e397",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://08e39f23d5b4692f9a40803e53a8156b72b4c1f9902a88cd65ba964db103dab9",
+    "dweb:/ipfs/QmPKn6EYDgpga7KtpkA8wV2yJCYGMtc9K4LkJfhKX2RVSV"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol": {
+   "keccak256": "0x361126a17677994081cd9cb69c3f50cffff6e920d25cb7e428acdb1ae41d1866",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://19ae787a7dd001269cd60a394b1a5261b78925a0fc3a6f927beb2986a9aa56cf",
+    "dweb:/ipfs/QmYLfXiuKmcRgTDBEDXMMjXU8t6JxsspUmjxYzqWS55oEv"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/utils/introspection/ERC165Upgradeable.sol": {
+   "keccak256": "0x6694b63ddb2c59bbe341c846171798350e8f72fa02189fcdeaca864e28b54e1f",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://7d945d33e2189ac4e531e4ed228f59ca957b3898c4f9051f4b8c7ae44d72b23a",
+    "dweb:/ipfs/QmRcEwubTe3xyXxthijs5fVzEgUFSxeddjd5PGfhBnkunX"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol": {
+   "keccak256": "0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://b308f882e796f7b79c9502deacb0a62983035c6f6f4e962b319ba6a1f4a77d3d",
+    "dweb:/ipfs/QmaWCW7ahEQqFjwhSUhV7Ae7WhfNvzSpE7DQ58hvEooqPL"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/access/extensions/IAccessControlEnumerable.sol": {
+   "keccak256": "0xbc97d8c0d67d4d7eba1e662f0a8671712ace9e060ab03af547c4bb321aec1d8c",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://890d156f50630d52c7be57d7e0499132d6fd92b2e1365b81531f4463b3304377",
+    "dweb:/ipfs/QmUHe9uL1ciePH2pQg7wdrgTAFRZWjcpBEAg8V1UNtXutd"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol": {
+   "keccak256": "0x66c7ec42c6c43712be2107a50ab4529379bc76a632b425babec698d9da921ac6",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://dce2778f0b638adfc5ba29c2c618c855fe725fa74a16846386aa1d56a834aa04",
+    "dweb:/ipfs/QmPV9oWnzQdi58od266j62xvviavLNHqKLZfm6k2K1qy9E"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol": {
+   "keccak256": "0xd5ea07362ab630a6a3dee4285a74cf2377044ca2e4be472755ad64d7c5d4b69d",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://da5e832b40fc5c3145d3781e2e5fa60ac2052c9d08af7e300dc8ab80c4343100",
+    "dweb:/ipfs/QmTzf7N5ZUdh5raqtzbM11yexiUoLC9z3Ws632MCuycq1d"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol": {
+   "keccak256": "0x0afcb7e740d1537b252cb2676f600465ce6938398569f09ba1b9ca240dde2dfc",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://1c299900ac4ec268d4570ecef0d697a3013cd11a6eb74e295ee3fbc945056037",
+    "dweb:/ipfs/Qmab9owJoxcA7vJT5XNayCMaUR1qxqj1NDzzisduwaJMcZ"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol": {
+   "keccak256": "0xbf2aefe54b76d7f7bcd4f6da1080b7b1662611937d870b880db584d09cea56b5",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://f5e7e2f12e0feec75296e57f51f82fdaa8bd1551f4b8cc6560442c0bf60f818c",
+    "dweb:/ipfs/QmcW9wDMaQ8RbQibMarfp17a3bABzY5KraWe2YDwuUrUoz"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol": {
+   "keccak256": "0x1a6221315ce0307746c2c4827c125d821ee796c74a676787762f4778671d4f44",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://1bb2332a7ee26dd0b0de9b7fe266749f54820c99ab6a3bcb6f7e6b751d47ee2d",
+    "dweb:/ipfs/QmcRWpaBeCYkhy68PR3B4AgD7asuQk7PwkWxrvJbZcikLF"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol": {
+   "keccak256": "0x82f757819bf2429a0d4db141b99a4bbe5039e4ef86dfb94e2e6d40577ed5b28b",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://37c30ed931e19fb71fdb806bb504cfdb9913b7127545001b64d4487783374422",
+    "dweb:/ipfs/QmUBHpv4hm3ZmwJ4GH8BeVzK4mv41Q6vBbWXxn8HExPXza"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol": {
+   "keccak256": "0xa1ad192cd45317c788618bef5cb1fb3ca4ce8b230f6433ac68cc1d850fb81618",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://b43447bb85a53679d269a403c693b9d88d6c74177dfb35eddca63abaf7cf110a",
+    "dweb:/ipfs/QmXSDmpd4bNZj1PDgegr6C4w1jDaWHXCconC3rYiw9TSkQ"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol": {
+   "keccak256": "0x20462ddb2665e9521372c76b001d0ce196e59dbbd989de9af5576cad0bd5628b",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://f417fd12aeec8fbfaceaa30e3a08a0724c0bc39de363e2acf6773c897abbaf6d",
+    "dweb:/ipfs/QmU4Hko6sApdweVM92CsiuLKkCk8HfyBeutF89PCTz5Tye"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": {
+   "keccak256": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://5282825a626cfe924e504274b864a652b0023591fa66f06a067b25b51ba9b303",
+    "dweb:/ipfs/QmeCfPykghhMc81VJTrHTC7sF6CRvaA1FXVq2pJhwYp1dV"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol": {
+   "keccak256": "0xd6fa4088198f04eef10c5bce8a2f4d60554b7ec4b987f684393c01bf79b94d9f",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://f95ee0bbd4dd3ac730d066ba3e785ded4565e890dbec2fa7d3b9fe3bad9d0d6e",
+    "dweb:/ipfs/QmSLr6bHkPFWT7ntj34jmwfyskpwo97T9jZUrk5sz3sdtR"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": {
+   "keccak256": "0x1183b415155c1a7bf56d45edad5b17caf0da70935ac420698cbe8afb6750cbb2",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://21d9edaeb3e5e8f93eb0fdab41530654e8169b1990b3bbfcf5e4527c52aa03f5",
+    "dweb:/ipfs/QmWrqpNW3x5k3pTjvrT8XU1hauHnXTjqaPL2tfzMuWYosj"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Address.sol": {
+   "keccak256": "0x6d0ae6e206645341fd122d278c2cb643dea260c190531f2f3f6a0426e77b00c0",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://032d1201d839435be2c85b72e33206b3ea980c569d6ebf7fa57d811ab580a82f",
+    "dweb:/ipfs/QmeqQjAtMvdZT2tG7zm39itcRJkuwu8AEReK6WRnLJ18DD"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Arrays.sol": {
+   "keccak256": "0xa4b9958797e0e9cde82a090525e90f80d5745ba1c67ee72b488bd3087498a17e",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://c9344f7c2f80322c2e76d9d89bed03fd12f3e011e74fde7cf24ea21bdd2abe2d",
+    "dweb:/ipfs/QmPMAjF5x2fHUAee2FKMZDBbFVrbZbPCr3a9KHLZaSn1zY"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Comparators.sol": {
+   "keccak256": "0x302eecd8cf323b4690e3494a7d960b3cbce077032ab8ef655b323cdd136cec58",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://49ba706f1bc476d68fe6c1fad75517acea4e9e275be0989b548e292eb3a3eacd",
+    "dweb:/ipfs/QmeBpvcdGWzWMKTQESUCEhHgnEQYYATVwPxLMxa6vMT7jC"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Errors.sol": {
+   "keccak256": "0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://ba1d02f4847670a1b83dec9f7d37f0b0418d6043447b69f3a29a5f9efc547fcf",
+    "dweb:/ipfs/QmQ7iH2keLNUKgq2xSWcRmuBE5eZ3F5whYAkAGzCNNoEWB"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Panic.sol": {
+   "keccak256": "0xf7fe324703a64fc51702311dc51562d5cb1497734f074e4f483bfb6717572d7a",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://c6a5ff4f9fd8649b7ee20800b7fa387d3465bd77cf20c2d1068cd5c98e1ed57a",
+    "dweb:/ipfs/QmVSaVJf9FXFhdYEYeCEfjMVHrxDh5qL4CGkxdMWpQCrqG"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol": {
+   "keccak256": "0x67672e4ca1dafdcc661d4eba8475cfac631fa0933309258e3af7644b92e1fb26",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://30192451f05ea5ddb0c18bd0f9003f098505836ba19c08a9c365adf829454da2",
+    "dweb:/ipfs/QmfCuZSCTyCdFoSKn7MSaN6hZksnQn9ZhrZDAdRTCbwGu2"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol": {
+   "keccak256": "0xcf74f855663ce2ae00ed8352666b7935f6cddea2932fdf2c3ecd30a9b1cd0e97",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://9f660b1f351b757dfe01438e59888f31f33ded3afcf5cb5b0d9bf9aa6f320a8b",
+    "dweb:/ipfs/QmarDJ5hZEgBtCmmrVzEZWjub9769eD686jmzb2XpSU1cM"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": {
+   "keccak256": "0x6c29257484c0595ca5af8844fafe99cc5eace7447c9f5bced71d6b3a19a6a2a5",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://cce7ac0bdb05f73c0918e362dea2e52426e00ddf0a1018f14accdcf78c6eb6e4",
+    "dweb:/ipfs/QmbkNq5dDxww27FzFFiKgW3S7C5VoZpjdZGpSCtsb9hP32"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": {
+   "keccak256": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://971f954442df5c2ef5b5ebf1eb245d7105d9fbacc7386ee5c796df1d45b21617",
+    "dweb:/ipfs/QmadRjHbkicwqwwh61raUEapaVEtaLMcYbQZWs9gUkgj3u"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/math/Math.sol": {
+   "keccak256": "0x947aadb127ce0a07acc4e04c3a6fb99d5f484421e91090942e74e5ce88ac6dd2",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://0ef4fb852b15ca2610e24983fa352ae70e7be9a41365427770a3be60f422ffe8",
+    "dweb:/ipfs/QmWhb3iVqZ7o6tD1fn58b4j5nYu4JjnvvVib2xRnUNurHs"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol": {
+   "keccak256": "0x195533c86d0ef72bcc06456a4f66a9b941f38eb403739b00f21fd7c1abd1ae54",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://b1d578337048cad08c1c03041cca5978eff5428aa130c781b271ad9e5566e1f8",
+    "dweb:/ipfs/QmPFKL2r9CBsMwmUqqdcFPfHZB2qcs9g1HDrPxzWSxomvy"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol": {
+   "keccak256": "0x1fc283df727585919c3db301b948a3e827aee16917457ad7f916db9da2228e77",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://a4f4b5e2cd0ebc3b74e41e4e94771a0417eedd9b11cec3ef9f90b2ac2989264b",
+    "dweb:/ipfs/QmZmsEsvsXiwAyAe1YeoLSKezeFcvR1giUeEY6ex4zpsTS"
+   ]
+  },
+  "src/SynthetixDepositContract.sol": {
+   "keccak256": "0xc71b96f4a12a4e6802ee6df4fa333998ef589cc469c675e730b54fd7c53b9705",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://a4521041cb6b5cb99bca352886691786db7284fbde23ddb36d22dd2703647223",
+    "dweb:/ipfs/QmXKvUFmpHexSrQX9akRYUacG98DpM9T76pBDxYRytsb9K"
+   ]
+  },
+  "src/interfaces/AggregatorV3Interface.sol": {
+   "keccak256": "0x286a56622d22b2ad4612237aa664343bb7536bcab18c735e7c627f9e33307b59",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://69d9b3d26f20cf4d4a36a57be8a58ff8e321a69834f58872500072692cf07904",
+    "dweb:/ipfs/QmYeDSqTGRJMyEb9idLbfcZga7LjNDcpekUYidQ8rWbr6E"
+   ]
+  },
+  "src/interfaces/IPermit2.sol": {
+   "keccak256": "0xbf2ccb6d01bcae9f60b1f189cb16b101f9126f3a8d035ff4a50d4b4213fee006",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://7bc59ede36e19c3bd9b03852aa71234ba92b0e38e5d373091ea9643e2543e8c7",
+    "dweb:/ipfs/QmXSDoAnKVUs5GpD7gbwtd5RDx6r5R6WmgP5Cq1VcixLvc"
+   ]
+  },
+  "src/interfaces/ISynthetixDepositContract.sol": {
+   "keccak256": "0x986e8298739439496dfea37ee6d4ae40accc4d28ae8b7b03a0ae45010ca581c7",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://21cd412aa30e1a97b2365ff913aa37d5aeef962088afea922f3b56d187efd950",
+    "dweb:/ipfs/QmeRexnCf1jgevU28rRUYtgoiUxXeqSM5iahUkMxx1Vspr"
+   ]
+  },
+  "src/libraries/CowProtocol.sol": {
+   "keccak256": "0x57fbcc484bdcbb795963d3c0c57a803349f97e89fc2d5617e77d019853c9cc1d",
+   "license": "LGPL-3.0-or-later",
+   "urls": [
+    "bzz-raw://5aac3069569129bd7c311de6d460541b9b023095cf6d2eaf41393c6136f6451b",
+    "dweb:/ipfs/QmQi6hGmLRVd2LgUJRzouFU1XjAyakpYVfUQMFtMnsa2BL"
+   ]
+  },
+  "src/libraries/ReasonCodes.sol": {
+   "keccak256": "0x51c652adef46416ae4bda07fbcefa6a7affe7c09710d4323d66729856512659a",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://0935388d30229d0a6fc782ca6fb39c92e020ffc2bb0a2b23087ea3f7aa1d4f62",
+    "dweb:/ipfs/QmZF5qqEQnvnwuQGsXnr9JiK83L3Lr6nHtiVNK9m9dwcGP"
+   ]
+  }
+ },
+ "version": 1
+}

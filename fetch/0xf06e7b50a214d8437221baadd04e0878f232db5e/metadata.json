@@ -1,0 +1,771 @@
+{
+ "compiler": {
+  "version": "0.8.30+commit.73712a01"
+ },
+ "language": "Solidity",
+ "output": {
+  "abi": [
+   {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "target",
+      "type": "address"
+     }
+    ],
+    "name": "AddressEmptyCode",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "implementation",
+      "type": "address"
+     }
+    ],
+    "name": "ERC1967InvalidImplementation",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ERC1967NonPayable",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "EnforcedPause",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ExpectedPause",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "FailedCall",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "InvalidInitialization",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "NotInitializing",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "owner",
+      "type": "address"
+     }
+    ],
+    "name": "OwnableInvalidOwner",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "OwnableUnauthorizedAccount",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "delegatee",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "PermissionAlreadyGranted",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "delegatee",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "PermissionNotGranted",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "SelfDelegationNotAllowed",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "UUPSUnauthorizedCallContext",
+    "type": "error"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "bytes32",
+      "name": "slot",
+      "type": "bytes32"
+     }
+    ],
+    "name": "UUPSUnsupportedProxiableUUID",
+    "type": "error"
+   },
+   {
+    "inputs": [],
+    "name": "ZeroAddress",
+    "type": "error"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "uint64",
+      "name": "version",
+      "type": "uint64"
+     }
+    ],
+    "name": "Initialized",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "previousOwner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "newOwner",
+      "type": "address"
+     }
+    ],
+    "name": "OwnershipTransferred",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "Paused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "delegatee",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "PermissionGranted",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "delegatee",
+      "type": "address"
+     },
+     {
+      "indexed": true,
+      "internalType": "bytes32",
+      "name": "permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "PermissionRevoked",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": false,
+      "internalType": "address",
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "Unpaused",
+    "type": "event"
+   },
+   {
+    "anonymous": false,
+    "inputs": [
+     {
+      "indexed": true,
+      "internalType": "address",
+      "name": "implementation",
+      "type": "address"
+     }
+    ],
+    "name": "Upgraded",
+    "type": "event"
+   },
+   {
+    "inputs": [],
+    "name": "MANAGER_PERMISSION",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "UPGRADE_INTERFACE_VERSION",
+    "outputs": [
+     {
+      "internalType": "string",
+      "name": "",
+      "type": "string"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_delegatee",
+      "type": "address"
+     }
+    ],
+    "name": "addManager",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_delegatee",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "_permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "grantPermission",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_owner",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_delegatee",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "_permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "hasPermission",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_owner",
+      "type": "address"
+     }
+    ],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_owner",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "_delegatee",
+      "type": "address"
+     }
+    ],
+    "name": "isManager",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [
+     {
+      "internalType": "address",
+      "name": "",
+      "type": "address"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "pause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "paused",
+    "outputs": [
+     {
+      "internalType": "bool",
+      "name": "",
+      "type": "bool"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "proxiableUUID",
+    "outputs": [
+     {
+      "internalType": "bytes32",
+      "name": "",
+      "type": "bytes32"
+     }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "renounceOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_delegatee",
+      "type": "address"
+     }
+    ],
+    "name": "revokeManager",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "_delegatee",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "_permission",
+      "type": "bytes32"
+     }
+    ],
+    "name": "revokePermission",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "newOwner",
+      "type": "address"
+     }
+    ],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [],
+    "name": "unpause",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+   },
+   {
+    "inputs": [
+     {
+      "internalType": "address",
+      "name": "newImplementation",
+      "type": "address"
+     },
+     {
+      "internalType": "bytes",
+      "name": "data",
+      "type": "bytes"
+     }
+    ],
+    "name": "upgradeToAndCall",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+   }
+  ],
+  "devdoc": {
+   "errors": {
+    "AddressEmptyCode(address)": [
+     {
+      "details": "There's no code at `target` (it is not a contract)."
+     }
+    ],
+    "ERC1967InvalidImplementation(address)": [
+     {
+      "details": "The `implementation` of the proxy is invalid."
+     }
+    ],
+    "ERC1967NonPayable()": [
+     {
+      "details": "An upgrade function sees `msg.value > 0` that may be lost."
+     }
+    ],
+    "EnforcedPause()": [
+     {
+      "details": "The operation failed because the contract is paused."
+     }
+    ],
+    "ExpectedPause()": [
+     {
+      "details": "The operation failed because the contract is not paused."
+     }
+    ],
+    "FailedCall()": [
+     {
+      "details": "A call to an address target failed. The target may have reverted."
+     }
+    ],
+    "InvalidInitialization()": [
+     {
+      "details": "The contract is already initialized."
+     }
+    ],
+    "NotInitializing()": [
+     {
+      "details": "The contract is not initializing."
+     }
+    ],
+    "OwnableInvalidOwner(address)": [
+     {
+      "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+     }
+    ],
+    "OwnableUnauthorizedAccount(address)": [
+     {
+      "details": "The caller account is not authorized to perform an operation."
+     }
+    ],
+    "UUPSUnauthorizedCallContext()": [
+     {
+      "details": "The call is from an unauthorized context."
+     }
+    ],
+    "UUPSUnsupportedProxiableUUID(bytes32)": [
+     {
+      "details": "The storage `slot` is unsupported as a UUID."
+     }
+    ]
+   },
+   "events": {
+    "Initialized(uint64)": {
+     "details": "Triggered when the contract has been initialized or reinitialized."
+    },
+    "Paused(address)": {
+     "details": "Emitted when the pause is triggered by `account`."
+    },
+    "Unpaused(address)": {
+     "details": "Emitted when the pause is lifted by `account`."
+    },
+    "Upgraded(address)": {
+     "details": "Emitted when the implementation is upgraded."
+    }
+   },
+   "kind": "dev",
+   "methods": {
+    "owner()": {
+     "details": "Returns the address of the current owner."
+    },
+    "paused()": {
+     "details": "Returns true if the contract is paused, and false otherwise."
+    },
+    "proxiableUUID()": {
+     "details": "Implementation of the ERC-1822 {proxiableUUID} function. This returns the storage slot used by the implementation. It is used to validate the implementation's compatibility when performing an upgrade. IMPORTANT: A proxy pointing at a proxiable contract should not be considered proxiable itself, because this risks bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this function revert if invoked through a proxy. This is guaranteed by the `notDelegated` modifier."
+    },
+    "renounceOwnership()": {
+     "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+    },
+    "transferOwnership(address)": {
+     "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+    },
+    "upgradeToAndCall(address,bytes)": {
+     "custom:oz-upgrades-unsafe-allow-reachable": "delegatecall",
+     "details": "Upgrade the implementation of the proxy to `newImplementation`, and subsequently execute the function call encoded in `data`. Calls {_authorizeUpgrade}. Emits an {Upgraded} event."
+    }
+   },
+   "title": "PermissionsRegistry",
+   "version": 1
+  },
+  "userdoc": {
+   "kind": "user",
+   "methods": {},
+   "notice": "Self-sovereign on-chain registry for arbitrary `(owner, delegatee, permission)` grants.         Anyone can grant or revoke any `bytes32` permission to a delegatee on their own behalf.         Permission ids are purely conventional \u2014 consumers (e.g. downstream contracts) define         their own constants and only honor the ids they recognize. Duplicate grants and         revokes of non-existent permissions revert. The contract         owner can pause grants/revokes and upgrade the implementation, but cannot mutate any         user's delegatee state.",
+   "version": 1
+  }
+ },
+ "settings": {
+  "compilationTarget": {
+   "src/PermissionsRegistry.sol": "PermissionsRegistry"
+  },
+  "evmVersion": "prague",
+  "libraries": {},
+  "metadata": {
+   "bytecodeHash": "none"
+  },
+  "optimizer": {
+   "enabled": true,
+   "runs": 200
+  },
+  "remappings": [
+   ":@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+   ":@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+   ":erc4626-tests/=lib/openzeppelin-contracts-upgradeable/lib/erc4626-tests/",
+   ":forge-std/=lib/forge-std/src/",
+   ":halmos-cheatcodes/=lib/openzeppelin-contracts-upgradeable/lib/halmos-cheatcodes/src/",
+   ":openzeppelin-contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/",
+   ":openzeppelin-contracts/=lib/openzeppelin-contracts/",
+   ":openzeppelin-foundry-upgrades/=lib/openzeppelin-foundry-upgrades/src/"
+  ],
+  "viaIR": true
+ },
+ "sources": {
+  "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol": {
+   "keccak256": "0xc163fcf9bb10138631a9ba5564df1fa25db9adff73bd9ee868a8ae1858fe093a",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://9706d43a0124053d9880f6e31a59f31bc0a6a3dc1acd66ce0a16e1111658c5f6",
+    "dweb:/ipfs/QmUFmfowzkRwGtDu36cXV9SPTBHJ3n7dG9xQiK5B28jTf2"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol": {
+   "keccak256": "0xdb4d24ee2c087c391d587cd17adfe5b3f9d93b3110b1388c2ab6c7c0ad1dcd05",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://ab7b6d5b9e2b88176312967fe0f0e78f3d9a1422fa5e4b64e2440c35869b5d08",
+    "dweb:/ipfs/QmXKYWWyzcLg1B2k7Sb1qkEXgLCYfXecR9wYW5obRzWP1Q"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol": {
+   "keccak256": "0x574a7451e42724f7de29e2855c392a8a5020acd695169466a18459467d719d63",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://5bc189f63b639ee173dd7b6fecc39baf7113bf161776aea22b34c57fdd1872ec",
+    "dweb:/ipfs/QmZAf2VtjDLRULqjJkde6LNsxAg12tUqpPqgUQQZbAjgtZ"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol": {
+   "keccak256": "0xdbef5f0c787055227243a7318ef74c8a5a1108ca3a07f2b3a00ef67769e1e397",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://08e39f23d5b4692f9a40803e53a8156b72b4c1f9902a88cd65ba964db103dab9",
+    "dweb:/ipfs/QmPKn6EYDgpga7KtpkA8wV2yJCYGMtc9K4LkJfhKX2RVSV"
+   ]
+  },
+  "lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol": {
+   "keccak256": "0xa6bf6b7efe0e6625a9dcd30c5ddf52c4c24fe8372f37c7de9dbf5034746768d5",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://8c353ee3705bbf6fadb84c0fb10ef1b736e8ca3ca1867814349d1487ed207beb",
+    "dweb:/ipfs/QmcugaPssrzGGE8q4YZKm2ZhnD3kCijjcgdWWg76nWt3FY"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol": {
+   "keccak256": "0xbf2aefe54b76d7f7bcd4f6da1080b7b1662611937d870b880db584d09cea56b5",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://f5e7e2f12e0feec75296e57f51f82fdaa8bd1551f4b8cc6560442c0bf60f818c",
+    "dweb:/ipfs/QmcW9wDMaQ8RbQibMarfp17a3bABzY5KraWe2YDwuUrUoz"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol": {
+   "keccak256": "0x82f757819bf2429a0d4db141b99a4bbe5039e4ef86dfb94e2e6d40577ed5b28b",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://37c30ed931e19fb71fdb806bb504cfdb9913b7127545001b64d4487783374422",
+    "dweb:/ipfs/QmUBHpv4hm3ZmwJ4GH8BeVzK4mv41Q6vBbWXxn8HExPXza"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol": {
+   "keccak256": "0xa1ad192cd45317c788618bef5cb1fb3ca4ce8b230f6433ac68cc1d850fb81618",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://b43447bb85a53679d269a403c693b9d88d6c74177dfb35eddca63abaf7cf110a",
+    "dweb:/ipfs/QmXSDmpd4bNZj1PDgegr6C4w1jDaWHXCconC3rYiw9TSkQ"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol": {
+   "keccak256": "0x20462ddb2665e9521372c76b001d0ce196e59dbbd989de9af5576cad0bd5628b",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://f417fd12aeec8fbfaceaa30e3a08a0724c0bc39de363e2acf6773c897abbaf6d",
+    "dweb:/ipfs/QmU4Hko6sApdweVM92CsiuLKkCk8HfyBeutF89PCTz5Tye"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Address.sol": {
+   "keccak256": "0x6d0ae6e206645341fd122d278c2cb643dea260c190531f2f3f6a0426e77b00c0",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://032d1201d839435be2c85b72e33206b3ea980c569d6ebf7fa57d811ab580a82f",
+    "dweb:/ipfs/QmeqQjAtMvdZT2tG7zm39itcRJkuwu8AEReK6WRnLJ18DD"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/Errors.sol": {
+   "keccak256": "0x6afa713bfd42cf0f7656efa91201007ac465e42049d7de1d50753a373648c123",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://ba1d02f4847670a1b83dec9f7d37f0b0418d6043447b69f3a29a5f9efc547fcf",
+    "dweb:/ipfs/QmQ7iH2keLNUKgq2xSWcRmuBE5eZ3F5whYAkAGzCNNoEWB"
+   ]
+  },
+  "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol": {
+   "keccak256": "0xcf74f855663ce2ae00ed8352666b7935f6cddea2932fdf2c3ecd30a9b1cd0e97",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://9f660b1f351b757dfe01438e59888f31f33ded3afcf5cb5b0d9bf9aa6f320a8b",
+    "dweb:/ipfs/QmarDJ5hZEgBtCmmrVzEZWjub9769eD686jmzb2XpSU1cM"
+   ]
+  },
+  "src/PermissionsRegistry.sol": {
+   "keccak256": "0x39e503b9ad951267cdb4d3e47986aed1b9fecf0800e3385a2b22f777dad223fa",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://8963db62c3cb55302904a9bdb8fbc575349466d261997edebba39e3bb5dd2ebf",
+    "dweb:/ipfs/QmUnfLchF99muqGpkg4nbqsAJ7TCV1w1utGED2AgA1FfgV"
+   ]
+  },
+  "src/interfaces/IPermissionsRegistry.sol": {
+   "keccak256": "0xbb3fa2f73904ff0051cac3459a9b19f46d242d3e6511a4a8393fe4283013ccc1",
+   "license": "MIT",
+   "urls": [
+    "bzz-raw://f4a50512a071853bd1ee9a074308adf3e58d0562d7653f1cd8ee2efd366dbdc5",
+    "dweb:/ipfs/QmP3oLLphHJDWxUuNdabu4ar75bguzZnSyxum66oBKcfgh"
+   ]
+  }
+ },
+ "version": 1
+}

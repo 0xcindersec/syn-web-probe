@@ -1,0 +1,426 @@
+{
+ "types": {
+  "t_bool": {
+   "label": "bool",
+   "encoding": "inplace",
+   "numberOfBytes": "1"
+  },
+  "t_uint8": {
+   "label": "uint8",
+   "encoding": "inplace",
+   "numberOfBytes": "1"
+  },
+  "t_int256": {
+   "label": "int256",
+   "encoding": "inplace",
+   "numberOfBytes": "32"
+  },
+  "t_uint16": {
+   "label": "uint16",
+   "encoding": "inplace",
+   "numberOfBytes": "2"
+  },
+  "t_uint32": {
+   "label": "uint32",
+   "encoding": "inplace",
+   "numberOfBytes": "4"
+  },
+  "t_uint48": {
+   "label": "uint48",
+   "encoding": "inplace",
+   "numberOfBytes": "6"
+  },
+  "t_address": {
+   "label": "address",
+   "encoding": "inplace",
+   "numberOfBytes": "20"
+  },
+  "t_uint256": {
+   "label": "uint256",
+   "encoding": "inplace",
+   "numberOfBytes": "32"
+  },
+  "t_enum(Status)13051": {
+   "label": "enum ISynthetixDepositContract.Status",
+   "encoding": "inplace",
+   "numberOfBytes": "1"
+  },
+  "t_mapping(t_address,t_bool)": {
+   "key": "t_address",
+   "label": "mapping(address => bool)",
+   "value": "t_bool",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_array(t_address)dyn_storage": {
+   "base": "t_address",
+   "label": "address[]",
+   "encoding": "dynamic_array",
+   "numberOfBytes": "32"
+  },
+  "t_array(t_uint256)dyn_storage": {
+   "base": "t_uint256",
+   "label": "uint256[]",
+   "encoding": "dynamic_array",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_int256)": {
+   "key": "t_address",
+   "label": "mapping(address => int256)",
+   "value": "t_int256",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_uint256)": {
+   "key": "t_address",
+   "label": "mapping(address => uint256)",
+   "value": "t_uint256",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_struct(PriceFeedConfig)9539_storage": {
+   "label": "struct SynthetixDepositContract.PriceFeedConfig",
+   "members": [
+    {
+     "slot": "0",
+     "type": "t_address",
+     "astId": 9536,
+     "label": "aggregator",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "0",
+     "type": "t_uint48",
+     "astId": 9538,
+     "label": "staleTimeout",
+     "offset": 20,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    }
+   ],
+   "encoding": "inplace",
+   "numberOfBytes": "32"
+  },
+  "t_struct(CollateralConfig)13091_storage": {
+   "label": "struct ISynthetixDepositContract.CollateralConfig",
+   "members": [
+    {
+     "slot": "0",
+     "type": "t_bool",
+     "astId": 13082,
+     "label": "enabled",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "1",
+     "type": "t_uint256",
+     "astId": 13084,
+     "label": "globalMaximum",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "2",
+     "type": "t_uint256",
+     "astId": 13086,
+     "label": "userMinimum",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "3",
+     "type": "t_uint256",
+     "astId": 13088,
+     "label": "userMaximum",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "4",
+     "type": "t_uint256",
+     "astId": 13090,
+     "label": "withdrawalMinimum",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    }
+   ],
+   "encoding": "inplace",
+   "numberOfBytes": "160"
+  },
+  "t_struct(WithdrawalRequest)13072_storage": {
+   "label": "struct ISynthetixDepositContract.WithdrawalRequest",
+   "members": [
+    {
+     "slot": "0",
+     "type": "t_address",
+     "astId": 13054,
+     "label": "user",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "0",
+     "type": "t_enum(Status)13051",
+     "astId": 13057,
+     "label": "status",
+     "offset": 20,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "0",
+     "type": "t_uint8",
+     "astId": 13059,
+     "label": "watcherCount",
+     "offset": 21,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "0",
+     "type": "t_uint32",
+     "astId": 13061,
+     "label": "requestTime",
+     "offset": 22,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "0",
+     "type": "t_uint32",
+     "astId": 13063,
+     "label": "processedTime",
+     "offset": 26,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "0",
+     "type": "t_uint16",
+     "astId": 13065,
+     "label": "reasonCode",
+     "offset": 30,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "1",
+     "type": "t_array(t_address)dyn_storage",
+     "astId": 13068,
+     "label": "tokens",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    },
+    {
+     "slot": "2",
+     "type": "t_array(t_uint256)dyn_storage",
+     "astId": 13071,
+     "label": "amounts",
+     "offset": 0,
+     "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+    }
+   ],
+   "encoding": "inplace",
+   "numberOfBytes": "96"
+  },
+  "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+   "key": "t_uint256",
+   "label": "mapping(uint256 => mapping(address => bool))",
+   "value": "t_mapping(t_address,t_bool)",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_array(t_uint256)dyn_storage)": {
+   "key": "t_address",
+   "label": "mapping(address => uint256[])",
+   "value": "t_array(t_uint256)dyn_storage",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_mapping(t_address,t_int256))": {
+   "key": "t_address",
+   "label": "mapping(address => mapping(address => int256))",
+   "value": "t_mapping(t_address,t_int256)",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_mapping(t_address,t_uint256))": {
+   "key": "t_address",
+   "label": "mapping(address => mapping(address => uint256))",
+   "value": "t_mapping(t_address,t_uint256)",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_struct(PriceFeedConfig)9539_storage)": {
+   "key": "t_address",
+   "label": "mapping(address => struct SynthetixDepositContract.PriceFeedConfig)",
+   "value": "t_struct(PriceFeedConfig)9539_storage",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_address,t_struct(CollateralConfig)13091_storage)": {
+   "key": "t_address",
+   "label": "mapping(address => struct ISynthetixDepositContract.CollateralConfig)",
+   "value": "t_struct(CollateralConfig)13091_storage",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  },
+  "t_mapping(t_uint256,t_struct(WithdrawalRequest)13072_storage)": {
+   "key": "t_uint256",
+   "label": "mapping(uint256 => struct ISynthetixDepositContract.WithdrawalRequest)",
+   "value": "t_struct(WithdrawalRequest)13072_storage",
+   "encoding": "mapping",
+   "numberOfBytes": "32"
+  }
+ },
+ "storage": [
+  {
+   "slot": "0",
+   "type": "t_mapping(t_address,t_struct(CollateralConfig)13091_storage)",
+   "astId": 9476,
+   "label": "_collateralConfigs",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "1",
+   "type": "t_mapping(t_uint256,t_struct(WithdrawalRequest)13072_storage)",
+   "astId": 9481,
+   "label": "_withdrawalRequests",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "2",
+   "type": "t_mapping(t_address,t_uint256)",
+   "astId": 9485,
+   "label": "_userActiveWithdrawalId",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "3",
+   "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))",
+   "astId": 9491,
+   "label": "_watcherVotes",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "4",
+   "type": "t_mapping(t_address,t_uint256)",
+   "astId": 9495,
+   "label": "_totalDeposited",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "5",
+   "type": "t_mapping(t_address,t_mapping(t_address,t_int256))",
+   "astId": 9501,
+   "label": "_userBalance",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "6",
+   "type": "t_mapping(t_address,t_mapping(t_address,t_uint256))",
+   "astId": 9507,
+   "label": "_guardianApprovalLimits",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "7",
+   "type": "t_uint256",
+   "astId": 9509,
+   "label": "_withdrawalRequestCounter",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "8",
+   "type": "t_uint256",
+   "astId": 9512,
+   "label": "watcherQuorum",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "9",
+   "type": "t_uint256",
+   "astId": 9515,
+   "label": "withdrawalExpiryTimeout",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "10",
+   "type": "t_bool",
+   "astId": 9518,
+   "label": "depositsGloballyPaused",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "10",
+   "type": "t_bool",
+   "astId": 9521,
+   "label": "withdrawalsGloballyPaused",
+   "offset": 1,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "11",
+   "type": "t_mapping(t_address,t_bool)",
+   "astId": 9526,
+   "label": "tokenDepositsPaused",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "12",
+   "type": "t_mapping(t_address,t_bool)",
+   "astId": 9531,
+   "label": "tokenWithdrawalsPaused",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "13",
+   "type": "t_uint256",
+   "astId": 9534,
+   "label": "slippageToleranceBps",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "14",
+   "type": "t_mapping(t_address,t_struct(PriceFeedConfig)9539_storage)",
+   "astId": 9545,
+   "label": "_priceFeedsUSD",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "15",
+   "type": "t_uint256",
+   "astId": 9548,
+   "label": "maxOracleStaleTimeout",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "16",
+   "type": "t_address",
+   "astId": 9551,
+   "label": "slpVault",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  },
+  {
+   "slot": "17",
+   "type": "t_mapping(t_address,t_array(t_uint256)dyn_storage)",
+   "astId": 9556,
+   "label": "_userWithdrawalRequestIds",
+   "offset": 0,
+   "contract": "src/SynthetixDepositContract.sol:SynthetixDepositContract"
+  }
+ ]
+}

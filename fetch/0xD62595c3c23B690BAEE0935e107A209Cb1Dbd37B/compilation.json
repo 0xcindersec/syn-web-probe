@@ -1,0 +1,28 @@
+{
+ "language": "Solidity",
+ "compiler": "solc",
+ "compilerVersion": "0.8.28+commit.7893614a",
+ "compilerSettings": {
+  "viaIR": true,
+  "metadata": {
+   "appendCBOR": true,
+   "bytecodeHash": "ipfs",
+   "useLiteralContent": false
+  },
+  "libraries": {},
+  "optimizer": {
+   "runs": 200,
+   "enabled": true
+  },
+  "evmVersion": "cancun",
+  "remappings": [
+   "forge-std/=lib/forge-std/src/",
+   "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+   "@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable/",
+   "@openzeppelin/upgrades/=lib/openzeppelin-foundry-upgrades/src/",
+   "openzeppelin-foundry-upgrades/=lib/openzeppelin-foundry-upgrades/src/"
+  ]
+ },
+ "name": "ERC1967Proxy",
+ "fullyQualifiedName": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+}
