@@ -68,49 +68,71 @@ while lo<hi:
     else: lo=mid+1
 created=lo
 print('creation_block',created)
-# logs: try endpoints for max range, then fetch all
+# logs: (A) Routescan etherscan-compatible logs API full range per topic; (B) fallback concurrent eth_getLogs
 topics=list(T2N.keys())
-def try_logs(u,fb,tb):
-    try:
-        d=_post(u,'eth_getLogs',[{'address':PROXY,'fromBlock':hex(fb),'toBlock':hex(tb),'topics':[topics]}],timeout=60)
-        if 'result' in d: return d['result']
-        return ('ERR', str(d.get('error'))[:120])
-    except Exception as ex:
-        return ('ERR', str(ex)[:120])
-best=None
-for u in RPCS:
-    for rng in (100000,50000,20000,5000,800):
-        r=try_logs(u,created,min(latest,created+rng-1))
-        if not (isinstance(r,tuple) and r and r[0]=='ERR'):
-            best=(u,rng); print('RPC OK',u,'range',rng,'firstlogs',len(r)); break
-    if best: break
-if not best: best=(RPCS[0],800)
-u0,step=best
-if step>=50000: step=100000 if step>=100000 else 50000
-print('using',u0,'chunk',step)
 all_logs=[]
-b=created
-fails=0
-while b<=latest:
-    e=min(latest,b+step-1)
-    r=try_logs(u0,b,e)
-    if isinstance(r,tuple) and r and r[0]=='ERR':
-        # rotate endpoint / shrink
-        ok=False
-        for u2 in RPCS:
-            for st2 in (step//2, 10000, 2000, 800):
-                if st2<=0: continue
-                e2=min(latest,b+st2-1)
-                r2=try_logs(u2,b,e2)
-                if not (isinstance(r2,tuple) and r2 and r2[0]=='ERR'):
-                    all_logs+=r2; b=e2+1; ok=True; break
-            if ok: break
-        if not ok:
-            fails+=1; b=e+1
-            if fails>20: print('too many fails, abort'); break
-    else:
-        all_logs+=r; b=e+1
-    time.sleep(0.05)
+def routescan_logs(topic):
+    out=[]; page=1
+    while page<=20:
+        url=('https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=logs&action=getLogs'
+             f'&fromBlock={created}&toBlock={latest}&address={PROXY}&topic0={topic}&page={page}&offset=1000')
+        try:
+            req=urllib.request.Request(url,headers={'user-agent':'Mozilla/5.0'})
+            with urllib.request.urlopen(req,timeout=60) as r: d=json.load(r)
+        except Exception as ex:
+            print('routescan err',topic[:12],str(ex)[:120]); return out
+        if str(d.get('status'))!='1':
+            msg=str(d.get('message',''))[:80]
+            if 'No records' in msg or 'no records' in msg.lower(): break
+            print('routescan status',topic[:12],msg,str(d.get('result'))[:120]); break
+        res=d.get('result') or []
+        if not isinstance(res,list): break
+        out+=res
+        if len(res)<1000: break
+        page+=1
+    return out
+rs_ok=True
+for t in topics:
+    if t in (T2N.keys() and [k for k,v in T2N.items() if v in ('RoleGranted','RoleRevoked','CollateralAdded','CollateralRemoved','CollateralConfigUpdated','Upgraded')]):
+        rl=routescan_logs(t)
+        print('routescan',T2N[t],'logs',len(rl))
+        # normalize keys: blockNumber/topics/transactionHash/data
+        for L in rl:
+            if 'blockNumber' in L and isinstance(L['blockNumber'],str) and L['blockNumber'].startswith('0x'):
+                all_logs.append(L)
+            else:
+                all_logs.append({'blockNumber':hex(int(L.get('blockNumber',0))),'transactionHash':L.get('transactionHash'),'topics':L.get('topics',[]),'data':L.get('data','0x')})
+need_fallback = False
+if len(all_logs)==0:
+    need_fallback=True
+    print('routescan empty -> concurrent eth_getLogs fallback')
+if need_fallback:
+    from concurrent.futures import ThreadPoolExecutor
+    def try_logs(u,fb,tb):
+        try:
+            d=_post(u,'eth_getLogs',[{'address':PROXY,'fromBlock':hex(fb),'toBlock':hex(tb),'topics':[topics]}],timeout=40)
+            if 'result' in d: return d['result']
+        except Exception: pass
+        return None
+    # probe chunk size per endpoint
+    best=None
+    for u in RPCS:
+        for rng in (10000,5000,2000,800,500):
+            r=try_logs(u,created,min(latest,created+rng-1))
+            if r is not None: best=(u,rng); print('RPC',u,'chunk',rng); break
+        if best: break
+    if not best: best=(RPCS[0],500)
+    u0,step=best
+    chunks=[(b,min(latest,b+step-1)) for b in range(created,latest+1,step)]
+    def get_chunk(be):
+        b,e=be
+        for u in [u0]+[x for x in RPCS if x!=u0]:
+            r=try_logs(u,b,e)
+            if r is not None: return r
+        return []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for res in ex.map(get_chunk,chunks):
+            all_logs+=res
 print('logs_total',len(all_logs))
 out={'latest':latest,'creation_block':created,'logs':[],'isCollateralSupported':{},'role_getters':{}}
 # role getter calls
