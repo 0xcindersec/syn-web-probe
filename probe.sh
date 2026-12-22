@@ -37,18 +37,20 @@ def keccak256(data):
     return b''.join(A[i%5][i//5].to_bytes(8,'little') for i in range(4))
 h=lambda s: keccak256(s.encode()).hex()
 
-RPCS=['https://eth.llamarpc.com','https://ethereum.publicnode.com','https://eth.drpc.org','https://1rpc.io/eth','https://cloudflare-eth.com']
-def rpc(method,params,timeout=40):
+RPCS=['https://ethereum-rpc.publicnode.com','https://eth.llamarpc.com','https://eth.drpc.org','https://eth.merkle.io','https://rpc.mevblocker.io','https://eth-mainnet.public.blastapi.io','https://1rpc.io/eth','https://cloudflare-eth.com']
+def _post(u,method,params,timeout=60):
+    req=urllib.request.Request(u,data=json.dumps({'jsonrpc':'2.0','id':1,'method':method,'params':params}).encode(),headers={'content-type':'application/json','user-agent':'Mozilla/5.0'})
+    with urllib.request.urlopen(req,timeout=timeout) as r:
+        return json.load(r)
+def rpc(method,params,timeout=60):
     last=None
     for u in RPCS:
         try:
-            req=urllib.request.Request(u,data=json.dumps({'jsonrpc':'2.0','id':1,'method':method,'params':params}).encode(),headers={'content-type':'application/json','user-agent':'Mozilla/5.0'})
-            with urllib.request.urlopen(req,timeout=timeout) as r:
-                d=json.load(r)
+            d=_post(u,method,params,timeout)
             if 'result' in d: return d['result']
             last=d.get('error')
         except Exception as e:
-            last=str(e)
+            last=str(e)[:200]
     raise RuntimeError(f'rpc fail {method}: {last}')
 PROXY='0xD62595c3c23B690BAEE0935e107A209Cb1Dbd37B'
 EV={'CollateralAdded(address)':'CollateralAdded','CollateralRemoved(address)':'CollateralRemoved','CollateralConfigUpdated(address,uint256,uint256,uint256,uint256)':'CollateralConfigUpdated','RoleGranted(bytes32,address,address)':'RoleGranted','RoleRevoked(bytes32,address,address)':'RoleRevoked','RoleAdminChanged(bytes32,bytes32,bytes32)':'RoleAdminChanged','Upgraded(address)':'Upgraded','AssetDeposited(address,address,address,uint256,uint256)':'AssetDeposited'}
@@ -66,19 +68,49 @@ while lo<hi:
     else: lo=mid+1
 created=lo
 print('creation_block',created)
-# logs
+# logs: try endpoints for max range, then fetch all
 topics=list(T2N.keys())
+def try_logs(u,fb,tb):
+    try:
+        d=_post(u,'eth_getLogs',[{'address':PROXY,'fromBlock':hex(fb),'toBlock':hex(tb),'topics':[topics]}],timeout=60)
+        if 'result' in d: return d['result']
+        return ('ERR', str(d.get('error'))[:120])
+    except Exception as ex:
+        return ('ERR', str(ex)[:120])
+best=None
+for u in RPCS:
+    for rng in (100000,50000,20000,5000,800):
+        r=try_logs(u,created,min(latest,created+rng-1))
+        if not (isinstance(r,tuple) and r and r[0]=='ERR'):
+            best=(u,rng); print('RPC OK',u,'range',rng,'firstlogs',len(r)); break
+    if best: break
+if not best: best=(RPCS[0],800)
+u0,step=best
+if step>=50000: step=100000 if step>=100000 else 50000
+print('using',u0,'chunk',step)
 all_logs=[]
-step=250000
 b=created
+fails=0
 while b<=latest:
     e=min(latest,b+step-1)
-    try:
-        logs=rpc('eth_getLogs',[{'address':PROXY,'fromBlock':hex(b),'toBlock':hex(e),'topics':[topics]}])
-    except Exception as ex:
-        print('getLogs fail',b,e,str(ex)[:150]); logs=[]
-    all_logs+=logs
-    b=e+1
+    r=try_logs(u0,b,e)
+    if isinstance(r,tuple) and r and r[0]=='ERR':
+        # rotate endpoint / shrink
+        ok=False
+        for u2 in RPCS:
+            for st2 in (step//2, 10000, 2000, 800):
+                if st2<=0: continue
+                e2=min(latest,b+st2-1)
+                r2=try_logs(u2,b,e2)
+                if not (isinstance(r2,tuple) and r2 and r2[0]=='ERR'):
+                    all_logs+=r2; b=e2+1; ok=True; break
+            if ok: break
+        if not ok:
+            fails+=1; b=e+1
+            if fails>20: print('too many fails, abort'); break
+    else:
+        all_logs+=r; b=e+1
+    time.sleep(0.05)
 print('logs_total',len(all_logs))
 out={'latest':latest,'creation_block':created,'logs':[],'isCollateralSupported':{},'role_getters':{}}
 # role getter calls
